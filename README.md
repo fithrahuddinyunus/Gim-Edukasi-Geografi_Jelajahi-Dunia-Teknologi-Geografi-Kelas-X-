@@ -1,0 +1,1 @@
+# Gim-Edukasi-Geografi_Jelajahi-Dunia-Teknologi-Geografi-Kelas-X-
