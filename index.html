@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoQuest Adventure: Teknologi Geografi Kelas X - SMAN 1 LUWU</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Cinzel (untuk nuansa klasik/sertifikat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-deep: #0b192c;
+      --navy-card: #132743;
+      --emerald-accent: #10b981;
+      --gold-accent: #f59e0b;
+      --parchment: #fdf8eb;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #091322;
+      color: #f8fafc;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 45%),
+        linear-gradient(to bottom, #091322, #0f223d);
+      min-height: 100vh;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Pola garis lintang & bujur halus di latar belakang */
+    .geo-grid-bg {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Animasi mengambang untuk pulau/ikon */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 22px 6px rgba(16, 185, 129, 0.25); }
+    }
+    .glow-emerald {
+      animation: pulseGlow 3s infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Gaya Kertas Perkamen Sertifikat */
+    .certificate-paper {
+      background: linear-gradient(135deg, #fffdf7 0%, #f9f1dc 50%, #f5e9cb 100%);
+      color: #1e293b;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .certificate-border-outer {
+      border: 6px double #926c15;
+    }
+
+    .certificate-border-inner {
+      border: 2px solid #b48a28;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b192c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27446d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    /* Pengaturan Khusus Cetak (Print PDF) agar hanya mencetak Sertifikat 1 Halaman Penuh */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #certificatePrintArea,
+      #certificatePrintArea * {
+        visibility: visible;
+      }
+      #certificatePrintArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-inside: avoid;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="geo-grid-bg flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#091322]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/50 border border-emerald-400/30">
+          <!-- Ikon Kompas SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.25"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white">GeoQuest <span class="text-emerald-400">Adventure</span></h1>
+            <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Kelas X SMA</span>
+          </div>
+          <p class="text-[11px] text-slate-400">SMAN 1 LUWU • Teknologi Geografi</p>
+        </div>
+      </div>
+
+      <!-- Kontrol & Info Siswa Aktif -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Info Profil Siswa (muncul setelah login) -->
+        <div id="navStudentBadge" class="hidden items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3 py-1.5 rounded-xl text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="navStudentName" class="font-semibold text-slate-200 max-w-[120px] sm:max-w-[180px] truncate">-</span>
+          <span id="navStudentClass" class="text-amber-400 font-bold">X</span>
+        </div>
+
+        <!-- Tombol Buku Saku Geografi -->
+        <button onclick="openPocketBook()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/40 text-xs sm:text-sm font-semibold transition active:scale-95" title="Buka Ringkasan Materi Teknologi Geografi">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Buku Saku</span>
+        </button>
+
+        <!-- Tombol Mute / Unmute Audio -->
+        <button id="btnSoundToggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Suara Efek Game">
+          <svg id="iconSoundOn" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="iconSoundOff" class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- SCREEN 1: HALAMAN PEMBUKA & REGISTRASI PESERTA DIDIK -->
+    <section id="screenWelcome" class="animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Kolom Kiri: Hero & Identitas Guru/Sekolah -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold">
+            <span>🧭 Ekspedisi Pengetahuan Spasial • Kurikulum Merdeka</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+            Jelajahi Dunia <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">Teknologi Geografi</span> Kelas X!
+          </h2>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Taklukkan 3 zona petualangan geospasial—mulai dari <strong>Pulau Kartografi (Peta)</strong>, <strong>Menara Satelit (Penginderaan Jauh)</strong>, hingga <strong>Pusat Komando Spasial (SIG)</strong>. Kumpulkan XP, selesaikan tantangan soal <strong>LOTS & HOTS</strong> acak, dan raih <strong>Sertifikat Kelulusan Resmi</strong>!
+          </p>
+
+          <!-- Kartu Identitas Guru & Sekolah Asal -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900/90 to-[#132743]/90 border border-amber-500/30 shadow-xl flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0 text-amber-300">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs uppercase tracking-wider text-amber-400 font-bold">Guru Mata Pelajaran Geografi & Pembuat Game</p>
+              <p class="text-base sm:text-lg font-extrabold text-white">Fithrahuddin Yunus Pawi, S.Si</p>
+              <p class="text-xs sm:text-sm text-emerald-300 font-semibold flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <span>SMAN 1 LUWU</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Highlight 3 Materi Pokok -->
+          <div class="grid grid-cols-3 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/70 text-center">
+              <div class="text-xl sm:text-2xl mb-1">🗺️</div>
+              <p class="text-xs font-bold text-emerald-300">Zona 1</p>
+              <p class="text-[11px] sm:text-xs text-slate-300">Pemahaman Peta</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/70 text-center">
+              <div class="text-xl sm:text-2xl mb-1">🛰️</div>
+              <p class="text-xs font-bold text-sky-300">Zona 2</p>
+              <p class="text-[11px] sm:text-xs text-slate-300">Penginderaan Jauh</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/70 text-center">
+              <div class="text-xl sm:text-2xl mb-1">🌐</div>
+              <p class="text-xs font-bold text-amber-300">Zona 3</p>
+              <p class="text-[11px] sm:text-xs text-slate-300">Sistem Informasi Geografis</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Formulir Registrasi Penjelajah (Siswa) -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#11223b]/95 border border-slate-700/90 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-lg">
+                🧭
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white">Paspor Penjelajah</h3>
+                <p class="text-xs text-slate-400">Data ini akan tercetak pada Sertifikat Kelulusanmu</p>
+              </div>
+            </div>
+
+            <form id="studentForm" onsubmit="handleStartAdventure(event)" class="space-y-4">
+              <div>
+                <label for="inputFullName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  Nama Lengkap Peserta Didik <span class="text-rose-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="inputFullName"
+                  required
+                  placeholder="Contoh: Andi Muhammad Alif"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 text-sm transition"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inputClass" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Kelas <span class="text-rose-400">*</span>
+                  </label>
+                  <select
+                    id="inputClass"
+                    required
+                    class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 text-sm transition"
+                  >
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="X-1">Kelas X-1</option>
+                    <option value="X-2">Kelas X-2</option>
+                    <option value="X-3">Kelas X-3</option>
+                    <option value="X-4">Kelas X-4</option>
+                    <option value="X-5">Kelas X-5</option>
+                    <option value="X-6">Kelas X-6</option>
+                    <option value="X-7">Kelas X-7</option>
+                    <option value="X-8">Kelas X-8</option>
+                    <option value="X-9">Kelas X-9</option>
+                    <option value="X-10">Kelas X-10</option>
+                    <option value="X-11">Kelas X-11</option>
+                    <option value="X-12">Kelas X-12</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inputAbsen" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    No. Absen / NIS <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="inputAbsen"
+                    required
+                    placeholder="Contoh: 07 / 24105"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 text-sm transition"
+                  />
+                </div>
+              </div>
+
+              <!-- Box Info Mekanisme -->
+              <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/70 text-xs text-slate-300 space-y-1.5">
+                <p class="font-bold text-amber-300 flex items-center gap-1.5">
+                  <span>⚡</span> Misi Petualangan:
+                </p>
+                <ul class="list-disc list-inside space-y-1 text-slate-400">
+                  <li>3 Zona Materi × <strong>10 Soal Acak</strong> (LOTS & HOTS) = 30 Soal.</li>
+                  <li>Soal & urutan pilihan jawaban diacak otomatis tiap sesi.</li>
+                  <li>Selesaikan semua zona untuk membuka Sertifikat Resmi.</li>
+                </ul>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 glow-emerald"
+              >
+                <span>Mulai Petualangan Geografi</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PETA DUNIA INTERAKTIF (WORLD MAP HUB) -->
+    <section id="screenWorldMap" class="hidden animate-pop space-y-6">
+      <!-- Header Peta Dunia & Statistik Progres -->
+      <div class="bg-[#11223b]/90 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">
+              <span>🗺️ Peta Ekspedisi Nusantara & Geospasial</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+              Selamat Datang, Penjelajah <span id="mapWelcomeName" class="text-amber-300">Siswa</span>!
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Pilih zona pulau di bawah ini untuk memulai misi. Selesaikan ketiga zona untuk membuka <strong>Sertifikat Kelulusan</strong>.
+            </p>
+          </div>
+
+          <!-- Ringkasan Skor & Progres -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-slate-700 text-center min-w-[95px]">
+              <p class="text-[11px] text-slate-400 font-semibold">Total XP</p>
+              <p id="statTotalXP" class="text-lg font-extrabold text-amber-400">0</p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-slate-700 text-center min-w-[95px]">
+              <p class="text-[11px] text-slate-400 font-semibold">Zona Selesai</p>
+              <p id="statZonesCompleted" class="text-lg font-extrabold text-emerald-400">0 / 3</p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-slate-700 text-center min-w-[95px]">
+              <p class="text-[11px] text-slate-400 font-semibold">Rata-rata Nilai</p>
+              <p id="statAverageScore" class="text-lg font-extrabold text-sky-400">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar Keseluruhan -->
+        <div class="mt-5">
+          <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1.5">
+            <span>Progres Kelulusan Ekspedisi</span>
+            <span id="overallProgressText">0% (0 dari 30 Soal)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700/80">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-700" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Peta Dunia Interaktif SVG + Kartu 3 Zona Petualangan -->
+      <div class="relative rounded-3xl bg-[#0b192c] border border-slate-700/80 p-4 sm:p-6 shadow-2xl overflow-hidden">
+        <!-- Dekorasi Jalur Laut & Koordinat SVG -->
+        <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 1000 420" preserveAspectRatio="none">
+          <path d="M 180 220 Q 350 90, 500 210 T 820 200" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="10 10" />
+          <circle cx="180" cy="220" r="8" fill="#10b981" />
+          <circle cx="500" cy="210" r="8" fill="#38bdf8" />
+          <circle cx="820" cy="200" r="8" fill="#f59e0b" />
+        </svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
+          <!-- ZONA 1: PULAU KARTOGRAFI (PEMAHAMAN PETA) -->
+          <div id="cardZone_peta" class="group rounded-2xl bg-gradient-to-b from-[#132a46] to-[#0e1f36] border-2 border-emerald-500/40 hover:border-emerald-400 p-5 flex flex-col justify-between transition-all duration-300 shadow-lg hover:shadow-emerald-950/50">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  ZONA 1 • LEVEL DASAR-LANJUT
+                </span>
+                <span id="badgeStatus_peta" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">
+                  Belum Dijelajahi
+                </span>
+              </div>
+
+              <!-- Ilustrasi SVG Pulau Kartografi -->
+              <div class="h-32 rounded-xl bg-slate-900/80 border border-slate-700/70 mb-4 flex items-center justify-center relative overflow-hidden">
+                <svg class="w-28 h-28 animate-float" viewBox="0 0 120 120" fill="none">
+                  <ellipse cx="60" cy="92" rx="46" ry="14" fill="#064e3b" />
+                  <path d="M22 86 C26 55, 45 32, 60 32 C75 32, 92 55, 98 86 Z" fill="#10b981" />
+                  <path d="M44 86 C48 64, 55 48, 62 48 C69 48, 76 64, 80 86 Z" fill="#34d399" />
+                  <!-- Garis kontur -->
+                  <path d="M35 72 Q60 66 85 72" stroke="#ecfdf5" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <path d="M44 58 Q60 53 76 58" stroke="#ecfdf5" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <!-- Pin Peta -->
+                  <circle cx="60" cy="24" r="8" fill="#f59e0b" />
+                  <circle cx="60" cy="24" r="3" fill="#ffffff" />
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white group-hover:text-emerald-300 transition">
+                Pulau Kartografi: Pemahaman Peta
+              </h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                Kuasai komponen peta, perhitungan skala & interval kontur (CI), proyeksi peta, serta analisis simbol dan jenis peta tematik.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-700/70 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Skor Terbaik:</span>
+                <span id="scoreText_peta" class="font-extrabold text-emerald-300">- / 100</span>
+              </div>
+              <button onclick="startZoneQuiz('peta')" id="btnStart_peta" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition active:scale-95 flex items-center justify-center gap-2">
+                <span>Jelajahi Pulau Kartografi</span>
+                <span>🧭</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ZONA 2: MENARA SATELIT (PENGINDERAAN JAUH) -->
+          <div id="cardZone_inderaja" class="group rounded-2xl bg-gradient-to-b from-[#132a46] to-[#0e1f36] border-2 border-sky-500/40 hover:border-sky-400 p-5 flex flex-col justify-between transition-all duration-300 shadow-lg hover:shadow-sky-950/50">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                  ZONA 2 • LEVEL ORBITAL
+                </span>
+                <span id="badgeStatus_inderaja" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">
+                  Belum Dijelajahi
+                </span>
+              </div>
+
+              <!-- Ilustrasi SVG Satelit Inderaja -->
+              <div class="h-32 rounded-xl bg-slate-900/80 border border-slate-700/70 mb-4 flex items-center justify-center relative overflow-hidden">
+                <svg class="w-28 h-28 animate-float" style="animation-delay: 0.7s" viewBox="0 0 120 120" fill="none">
+                  <!-- Bumi lengkung -->
+                  <path d="M15 102 Q60 76 105 102" stroke="#38bdf8" stroke-width="4" fill="#0c4a6e" />
+                  <!-- Gelombang Sensor -->
+                  <path d="M52 54 L36 86 M68 54 L84 86 M60 56 L60 88" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <!-- Badan Satelit -->
+                  <rect x="50" y="26" width="20" height="24" rx="4" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2" />
+                  <!-- Panel Surya -->
+                  <rect x="20" y="31" width="26" height="14" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5" />
+                  <rect x="74" y="31" width="26" height="14" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5" />
+                  <!-- Antena -->
+                  <circle cx="60" cy="54" r="4" fill="#f59e0b" />
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white group-hover:text-sky-300 transition">
+                Menara Satelit: Penginderaan Jauh
+              </h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                Pahami komponen sistem inderaja, spektrum elektromagnetik, wahana & sensor, citra foto/non-foto, serta 9 unsur interpretasi citra.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-700/70 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Skor Terbaik:</span>
+                <span id="scoreText_inderaja" class="font-extrabold text-sky-300">- / 100</span>
+              </div>
+              <button onclick="startZoneQuiz('inderaja')" id="btnStart_inderaja" class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition active:scale-95 flex items-center justify-center gap-2">
+                <span>Masuki Menara Satelit</span>
+                <span>🛰️</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ZONA 3: PUSAT KOMANDO SPASIAL (SIG) -->
+          <div id="cardZone_sig" class="group rounded-2xl bg-gradient-to-b from-[#132a46] to-[#0e1f36] border-2 border-amber-500/40 hover:border-amber-400 p-5 flex flex-col justify-between transition-all duration-300 shadow-lg hover:shadow-amber-950/50">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  ZONA 3 • LEVEL ANALISIS SPASIAL
+                </span>
+                <span id="badgeStatus_sig" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">
+                  Belum Dijelajahi
+                </span>
+              </div>
+
+              <!-- Ilustrasi SVG Layer SIG -->
+              <div class="h-32 rounded-xl bg-slate-900/80 border border-slate-700/70 mb-4 flex items-center justify-center relative overflow-hidden">
+                <svg class="w-28 h-28 animate-float" style="animation-delay: 1.4s" viewBox="0 0 120 120" fill="none">
+                  <!-- Layer 3 (Bawah) -->
+                  <polygon points="60,64 100,80 60,96 20,80" fill="#10b981" fill-opacity="0.35" stroke="#34d399" stroke-width="2" />
+                  <!-- Layer 2 (Tengah) -->
+                  <polygon points="60,44 100,60 60,76 20,60" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2" />
+                  <!-- Layer 1 (Atas) -->
+                  <polygon points="60,24 100,40 60,56 20,40" fill="#f59e0b" fill-opacity="0.45" stroke="#fcd34d" stroke-width="2" />
+                  <circle cx="60" cy="40" r="4" fill="#ffffff" />
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white group-hover:text-amber-300 transition">
+                Pusat Komando: Sistem Informasi Geografis
+              </h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                Analisis subsistem SIG, data spasial vektor (titik, garis, poligon) & raster, data atribut, serta analisis overlay, buffering, dan scoring.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-700/70 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Skor Terbaik:</span>
+                <span id="scoreText_sig" class="font-extrabold text-amber-300">- / 100</span>
+              </div>
+              <button onclick="startZoneQuiz('sig')" id="btnStart_sig" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition active:scale-95 flex items-center justify-center gap-2">
+                <span>Buka Pusat Komando SIG</span>
+                <span>🌐</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner Klaim Sertifikat Kelulusan -->
+      <div id="certificateUnlockBanner" class="rounded-3xl p-5 sm:p-6 border border-slate-700/80 bg-slate-900/85 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="certLockIcon" class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl shrink-0">
+            🔒
+          </div>
+          <div>
+            <h4 id="certBannerTitle" class="text-base sm:text-lg font-extrabold text-slate-200">
+              Sertifikat Kelulusan Teknologi Geografi Terkunci
+            </h4>
+            <p id="certBannerDesc" class="text-xs sm:text-sm text-slate-400">
+              Selesaikan ketiga zona petualangan (30 soal) untuk membuka & mengunduh Sertifikat Resmi SMAN 1 LUWU.
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="btnOpenCertificate"
+          onclick="openCertificateScreen()"
+          disabled
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed"
+        >
+          <span>Lihat & Unduh Sertifikat</span>
+          <span>🎓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ARENA KUIS PETUALANGAN (GAMEPLAY SCREEN) -->
+    <section id="screenQuizArena" class="hidden animate-pop max-w-4xl mx-auto space-y-5">
+      <!-- Top Bar Arena Kuis -->
+      <div class="bg-[#11223b]/95 border border-slate-700/90 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="confirmExitArena()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition">
+            ← Peta Dunia
+          </button>
+          <div>
+            <span id="arenaZoneBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">ZONA 1</span>
+            <h3 id="arenaZoneTitle" class="text-sm sm:text-base font-extrabold text-white">Pulau Kartografi</h3>
+          </div>
+        </div>
+
+        <!-- Status Nyawa Kompas, Streak & Skor Zona -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Kompas Energi (Nyawa) -->
+          <div class="flex items-center gap-1 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-700" title="Energi Kompas Penjelajah">
+            <span class="text-[11px] text-slate-400 font-semibold mr-1 hidden sm:inline">Energi:</span>
+            <div id="arenaHeartsContainer" class="flex items-center gap-1 text-sm sm:text-base">
+              🧭🧭🧭🧭🧭
+            </div>
+          </div>
+
+          <!-- Streak Bonus -->
+          <div id="arenaStreakBox" class="hidden items-center gap-1 bg-amber-500/20 border border-amber-500/40 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-amber-300">
+            <span>🔥</span>
+            <span id="arenaStreakCount">2x</span>
+          </div>
+
+          <!-- Nomor Soal -->
+          <div class="bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-700 text-xs sm:text-sm font-extrabold text-white">
+            Soal <span id="arenaQuestionNum" class="text-emerald-400">1</span>/10
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar Soal Zona -->
+      <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+        <div id="arenaProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Kartu Pertanyaan Utama -->
+      <div class="bg-[#11223b]/95 border border-slate-700/90 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
+        <!-- Header Soal: Badge LOTS/HOTS & Kategori Topik -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="questionLevelBadge" class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-sky-500/20 text-sky-300 border border-sky-500/40">
+              LOTS • C2 Memahami
+            </span>
+            <span id="questionTopicBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+              Komponen Peta
+            </span>
+          </div>
+          <span class="text-xs text-slate-400 font-medium">Pilih 1 jawaban paling tepat</span>
+        </div>
+
+        <!-- Ilustrasi Visual / Diagram SVG Soal (Opsional jika soal memiliki visual) -->
+        <div id="questionVisualContainer" class="hidden rounded-2xl bg-slate-900/90 border border-slate-700/80 p-4 flex flex-col items-center justify-center">
+          <div id="questionVisualSvg" class="w-full max-w-md flex justify-center"></div>
+          <p id="questionVisualCaption" class="text-[11px] text-slate-400 mt-2 text-center italic"></p>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <div id="questionText" class="text-base sm:text-lg font-bold text-white leading-relaxed">
+          Memuat pertanyaan geografi...
+        </div>
+
+        <!-- Daftar Pilihan Jawaban (A, B, C, D, E - Diacak) -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Diisi via JavaScript -->
+        </div>
+
+        <!-- Kotak Pembahasan Edukatif (Muncul setelah siswa menjawab) -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border transition-all animate-pop">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 font-bold">
+              ✓
+            </div>
+            <div class="space-y-1.5 flex-grow">
+              <h4 id="feedbackTitle" class="font-extrabold text-sm sm:text-base">Jawaban Benar!</h4>
+              <p id="feedbackExplanation" class="text-xs sm:text-sm leading-relaxed text-slate-200">
+                Penjelasan materi akan muncul di sini.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 flex justify-end">
+            <button id="btnNextQuestion" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition active:scale-95 flex items-center gap-2 shadow-lg">
+              <span id="btnNextText">Lanjut Soal Berikutnya</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: HASIL PENYELESAIAN ZONA (ZONE SUMMARY MODAL/SCREEN) -->
+    <section id="screenZoneResult" class="hidden animate-pop max-w-2xl mx-auto">
+      <div class="bg-[#11223b]/95 border border-slate-700/90 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-6">
+        <div id="zoneResultEmoji" class="w-20 h-20 mx-auto rounded-3xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-4xl shadow-lg">
+          🏆
+        </div>
+
+        <div class="space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Laporan Ekspedisi Zona</span>
+          <h2 id="zoneResultTitle" class="text-2xl sm:text-3xl font-extrabold text-white">Pulau Kartografi Selesai!</h2>
+          <p id="zoneResultSubtitle" class="text-xs sm:text-sm text-slate-300">Kerja bagus, Penjelajah!</p>
+        </div>
+
+        <!-- Statistik Hasil Zona -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700">
+            <p class="text-xs text-slate-400">Nilai Zona</p>
+            <p id="zoneResultScore" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">90</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700">
+            <p class="text-xs text-slate-400">Jawaban Benar</p>
+            <p id="zoneResultCorrect" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mt-1">9/10</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700">
+            <p class="text-xs text-slate-400">Bonus XP</p>
+            <p id="zoneResultXP" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">+250</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-700/70 text-xs sm:text-sm text-slate-300">
+          <p id="zoneResultFeedback">Kamu telah menguasai konsep dasar dan analisis spasial pada zona ini.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button onclick="retryCurrentZone()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-600 transition">
+            🔄 Ulangi Zona (Soal Acak Baru)
+          </button>
+          <button onclick="returnToWorldMap()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm shadow-lg transition">
+            🗺️ Kembali ke Peta Dunia
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: LAYAR SERTIFIKAT KELULUSAN (PRINT & DOWNLOAD PNG) -->
+    <section id="screenCertificate" class="hidden animate-pop space-y-6">
+      <!-- Bar Aksi Atas (Tidak ikut tercetak) -->
+      <div class="no-print bg-[#11223b]/95 border border-slate-700/90 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div class="flex items-center gap-3">
+          <button onclick="returnToWorldMap()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-700 transition">
+            ← Kembali ke Peta
+          </button>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">Sertifikat Kelulusan Resmi</h2>
+            <p class="text-xs text-slate-400">Simpan sebagai gambar PNG atau cetak langsung ke PDF/Kertas</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="downloadCertificatePNG()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2 active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Unduh Sertifikat (PNG)</span>
+          </button>
+
+          <button onclick="printCertificatePDF()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2 active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AREA SERTIFIKAT (Tampilan HTML Responsif & Area Cetak) -->
+      <div id="certificatePrintArea" class="certificate-paper rounded-2xl p-3 sm:p-6 max-w-4xl mx-auto overflow-hidden">
+        <div class="certificate-border-outer p-2 sm:p-3 rounded-xl">
+          <div class="certificate-border-inner p-5 sm:p-10 rounded-lg relative overflow-hidden">
+            <!-- Watermark Bola Dunia & Kompas Latar Sertifikat -->
+            <svg class="absolute inset-0 m-auto w-72 h-72 sm:w-96 sm:h-96 text-amber-900/[0.06] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4" ry="10" />
+              <path d="M2 12h20M4.5 7h15M4.5 17h15" />
+            </svg>
+
+            <!-- Ornamen Sudut -->
+            <div class="flex justify-between items-start border-b-2 border-amber-700/30 pb-4 mb-5 relative z-10">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#0b192c] to-[#1e3a5f] border-2 border-amber-500 flex items-center justify-center text-amber-400 shadow">
+                  <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.35" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-amber-800">Pemerintah Provinsi Sulawesi Selatan • Dinas Pendidikan</p>
+                  <h3 class="text-base sm:text-xl font-extrabold text-[#0b192c] tracking-tight">SMAN 1 LUWU</h3>
+                  <p class="text-[11px] text-slate-600 font-medium">Pembelajaran Interaktif Geografi Berbasis Gamifikasi • GeoQuest Adventure</p>
+                </div>
+              </div>
+
+              <div class="text-right hidden sm:block">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-800/10 border border-amber-700/30 text-[11px] font-bold text-amber-900">
+                  No. Sertifikat: <span id="certSerialNumber">GEO-X-2026-001</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Judul Utama Sertifikat -->
+            <div class="text-center space-y-2 my-5 relative z-10">
+              <h1 class="font-cinzel text-2xl sm:text-4xl font-extrabold tracking-wider text-[#0b192c] uppercase">
+                Sertifikat Kelulusan
+              </h1>
+              <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-800">
+                Diberikan dengan bangga kepada:
+              </p>
+
+              <!-- Nama Peserta Didik -->
+              <div class="py-2">
+                <h2 id="certStudentName" class="text-2xl sm:text-4xl font-extrabold text-emerald-900 border-b-2 border-amber-700/40 inline-block px-6 pb-1">
+                  Nama Lengkap Siswa
+                </h2>
+                <p class="text-xs sm:text-sm font-bold text-slate-700 mt-2">
+                  Kelas: <span id="certStudentClass" class="text-[#0b192c]">X-1</span> &nbsp;|&nbsp; No. Absen / NIS: <span id="certStudentAbsen" class="text-[#0b192c]">01</span>
+                </p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-700 max-w-2xl mx-auto leading-relaxed pt-1">
+                Telah berhasil menuntaskan seluruh misi petualangan geospasial dan evaluasi berbasis <strong>LOTS & HOTS</strong> pada Mata Pelajaran <strong>Geografi Kelas X</strong> materi pokok <strong>Teknologi Geografi (Pemahaman Peta, Penginderaan Jauh, dan Sistem Informasi Geografis)</strong> dengan predikat:
+              </p>
+
+              <div class="pt-1">
+                <span id="certPredicateBadge" class="inline-block px-5 py-1.5 rounded-full bg-[#0b192c] text-amber-300 font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow">
+                  SANGAT KOMPETEN (A)
+                </span>
+              </div>
+            </div>
+
+            <!-- Tabel Rincian Nilai 3 Materi Pokok -->
+            <div class="max-w-2xl mx-auto my-5 relative z-10">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-center">
+                <div class="p-2.5 rounded-xl bg-white/80 border border-amber-700/30">
+                  <p class="text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase">Pemahaman Peta</p>
+                  <p id="certScorePeta" class="text-lg sm:text-xl font-extrabold text-[#0b192c]">100</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/80 border border-amber-700/30">
+                  <p class="text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase">Penginderaan Jauh</p>
+                  <p id="certScoreInderaja" class="text-lg sm:text-xl font-extrabold text-[#0b192c]">100</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/80 border border-amber-700/30">
+                  <p class="text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase">Sistem Info. Geografis</p>
+                  <p id="certScoreSig" class="text-lg sm:text-xl font-extrabold text-[#0b192c]">100</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-emerald-900/10 border-2 border-emerald-700/40">
+                  <p class="text-[10px] sm:text-[11px] font-extrabold text-emerald-900 uppercase">Nilai Akhir</p>
+                  <p id="certScoreFinal" class="text-lg sm:text-xl font-extrabold text-emerald-800">100</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian Tanda Tangan & Pengesahan Guru Mata Pelajaran -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end pt-4 mt-4 border-t border-amber-700/25 relative z-10 text-xs sm:text-sm">
+              <div class="text-center sm:text-left space-y-1 text-slate-600">
+                <p class="font-bold text-slate-800">Capaian Ekspedisi:</p>
+                <p>• Total Skor XP: <strong id="certTotalXP" class="text-amber-800">750 XP</strong></p>
+                <p>• Tanggal Lulus: <strong id="certDateText" class="text-slate-800">29 November 2026</strong></p>
+              </div>
+
+              <div class="text-center sm:text-right">
+                <p class="text-slate-700 font-medium">Luwu, <span id="certSignDate">29 November 2026</span></p>
+                <p class="font-bold text-slate-800">Guru Mata Pelajaran Geografi & Pembuat Game,</p>
+                <!-- Stempel / Paraf Digital -->
+                <div class="my-2 inline-flex items-center justify-center px-4 py-1 rounded-lg border border-emerald-700/40 bg-emerald-800/5 text-emerald-900 font-cinzel text-xs font-bold tracking-widest">
+                  ✓ TERVERIFIKASI • SMAN 1 LUWU
+                </div>
+                <p class="font-extrabold text-sm sm:text-base text-[#0b192c] underline decoration-amber-600 decoration-2 underline-offset-4">
+                  Fithrahuddin Yunus Pawi, S.Si
+                </p>
+                <p class="text-xs font-semibold text-slate-600">SMAN 1 LUWU</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL BUKU SAKU GEOGRAFI (MATERI RINGKAS) ==================== -->
+  <div id="modalPocketBook" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-[#11223b] border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-pop">
+      <!-- Header Modal -->
+      <div class="p-5 border-b border-slate-700/80 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📘</span>
+          <div>
+            <h3 class="text-lg font-extrabold text-white">Buku Saku Teknologi Geografi Kelas X</h3>
+            <p class="text-xs text-slate-400">Ringkasan Materi oleh Fithrahuddin Yunus Pawi, S.Si (SMAN 1 LUWU)</p>
+          </div>
+        </div>
+        <button onclick="closePocketBook()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Navigasi Materi -->
+      <div class="flex border-b border-slate-700/80 bg-slate-900/50 px-4 pt-2 gap-2 overflow-x-auto">
+        <button onclick="switchPocketTab('peta')" id="tabPocket_peta" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-emerald-500/20 text-emerald-300 border-b-2 border-emerald-400 whitespace-nowrap">
+          1. Pemahaman Peta
+        </button>
+        <button onclick="switchPocketTab('inderaja')" id="tabPocket_inderaja" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white whitespace-nowrap">
+          2. Penginderaan Jauh
+        </button>
+        <button onclick="switchPocketTab('sig')" id="tabPocket_sig" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white whitespace-nowrap">
+          3. Sistem Informasi Geografis
+        </button>
+      </div>
+
+      <!-- Isi Materi Buku Saku -->
+      <div id="pocketBookContent" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <!-- Diisi dinamis via JS -->
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="p-4 border-t border-slate-700/80 flex justify-end">
+        <button onclick="closePocketBook()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+          Siap Bertualang!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST / MESSAGE BOX NOTIFIKASI ==================== -->
+  <div id="toastMessageBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 border border-emerald-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-pop no-print">
+    <span id="toastIcon" class="text-xl">✨</span>
+    <p id="toastText" class="text-xs sm:text-sm font-semibold">Notifikasi</p>
+  </div>
+
+  <!-- ==================== FOOTER IDENTITAS ==================== -->
+  <footer class="border-t border-slate-800/80 bg-[#070f1c] py-4 px-4 mt-8 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 text-center sm:text-left">
+      <p>
+        <strong class="text-slate-200">GeoQuest Adventure</strong> • Media Pembelajaran Interaktif Geografi Kelas X
+      </p>
+      <p>
+        Guru Mata Pelajaran & Pembuat Game: <strong class="text-amber-400">Fithrahuddin Yunus Pawi, S.Si</strong> • <strong class="text-emerald-400">SMAN 1 LUWU</strong>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIKA GAME & BANK SOAL LENGKAP ==================== -->
+  <script>
+    /* =========================================================================
+       1. SISTEM AUDIO WEB AUDIO API (TANPA FILE EKSTERNAL)
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.28);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.12);
+            g.gain.setValueAtTime(0.15, now + idx * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.45);
+            o.start(now + idx * 0.12);
+            o.stop(now + idx * 0.12 + 0.45);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir autoplay audio
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) playSound('click');
+      showToast(soundEnabled ? 'Efek suara diaktifkan 🔊' : 'Efek suara dimatikan 🔇', '🎵');
+    }
+
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toastMessageBox');
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    /* =========================================================================
+       2. ILUSTRASI SVG INTERAKTIF UNTUK SOAL TERTENTU
+       ========================================================================= */
+    const VISUAL_DIAGRAMS = {
+      kontur: {
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-36">
+          <rect width="320" height="150" rx="12" fill="#0f172a"/>
+          <!-- Kontur Luar 100m -->
+          <ellipse cx="160" cy="75" rx="125" ry="56" fill="none" stroke="#34d399" stroke-width="2"/>
+          <text x="42" y="78" fill="#6ee7b7" font-size="11" font-weight="bold">100 m</text>
+          <!-- Kontur Tengah 150m -->
+          <ellipse cx="165" cy="75" rx="85" ry="38" fill="none" stroke="#38bdf8" stroke-width="2"/>
+          <text x="86" y="78" fill="#7dd3fc" font-size="11" font-weight="bold">150 m</text>
+          <!-- Kontur Dalam 200m -->
+          <ellipse cx="172" cy="75" rx="45" ry="20" fill="none" stroke="#fbbf24" stroke-width="2"/>
+          <text x="155" y="79" fill="#fde68a" font-size="11" font-weight="bold">200 m</text>
+          <!-- Titik A (Rapat) & Titik B (Renggang) -->
+          <circle cx="215" cy="75" r="4" fill="#f43f5e"/>
+          <text x="223" y="72" fill="#fda4af" font-size="11" font-weight="bold">Lereng Timur</text>
+          <circle cx="95" cy="52" r="4" fill="#a78bfa"/>
+          <text x="45" y="42" fill="#ddd6fe" font-size="11" font-weight="bold">Lereng Barat</text>
+        </svg>`,
+        caption: 'Gambar: Peta topografi dengan garis kontur (Contour Interval = 50 meter).'
+      },
+      proyeksi: {
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-32">
+          <rect width="320" height="140" rx="12" fill="#0f172a"/>
+          <!-- Bola Bumi -->
+          <circle cx="160" cy="75" r="42" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+          <ellipse cx="160" cy="75" rx="42" ry="12" fill="none" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <!-- Silinder Proyeksi -->
+          <rect x="118" y="25" width="84" height="100" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="160" y="18" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">Bidang Proyeksi Silinder (Ekuator)</text>
+        </svg>`,
+        caption: 'Gambar: Ilustrasi bidang proyeksi silinder yang menyinggung wilayah khatulistiwa.'
+      },
+      inderaja: {
+        svg: `<svg viewBox="0 0 340 150" class="w-full h-36">
+          <rect width="340" height="150" rx="12" fill="#0f172a"/>
+          <!-- Matahari (A) -->
+          <circle cx="48" cy="36" r="16" fill="#f59e0b"/>
+          <text x="48" y="66" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="bold">[A] Sumber Energi</text>
+          <!-- Sinar ke Objek (C) -->
+          <line x1="62" y1="46" x2="155" y2="112" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Atmosfer (B) -->
+          <path d="M 20 82 Q 170 68 320 82" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="275" y="75" fill="#7dd3fc" font-size="10" font-weight="bold">[B] Atmosfer</text>
+          <!-- Objek Bumi (C) -->
+          <rect x="135" y="114" width="60" height="22" rx="4" fill="#10b981"/>
+          <text x="165" y="129" text-anchor="middle" fill="#064e3b" font-size="10" font-weight="bold">[C] Objek</text>
+          <!-- Pantulan ke Sensor (D) -->
+          <line x1="172" y1="112" x2="255" y2="42" stroke="#34d399" stroke-width="2"/>
+          <!-- Satelit/Sensor (D) -->
+          <rect x="245" y="24" width="32" height="16" rx="3" fill="#e2e8f0"/>
+          <text x="261" y="53" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="bold">[D] Sensor Wahana</text>
+        </svg>`,
+        caption: 'Gambar: Skema alur sistem Penginderaan Jauh pasif.'
+      },
+      overlay_sig: {
+        svg: `<svg viewBox="0 0 340 150" class="w-full h-36">
+          <rect width="340" height="150" rx="12" fill="#0f172a"/>
+          <!-- Layer 1: Curah Hujan -->
+          <polygon points="85,22 145,35 85,48 25,35" fill="#38bdf8" fill-opacity="0.4" stroke="#7dd3fc" stroke-width="1.5"/>
+          <text x="160" y="39" fill="#7dd3fc" font-size="11" font-weight="bold">Layer 1: Peta Curah Hujan Tinggi</text>
+          <!-- Layer 2: Kemiringan Lereng -->
+          <polygon points="85,55 145,68 85,81 25,68" fill="#fbbf24" fill-opacity="0.4" stroke="#fcd34d" stroke-width="1.5"/>
+          <text x="160" y="72" fill="#fde68a" font-size="11" font-weight="bold">Layer 2: Peta Lereng Curam (>40%)</text>
+          <!-- Layer 3: Jenis Tanah -->
+          <polygon points="85,88 145,101 85,114 25,101" fill="#f43f5e" fill-opacity="0.4" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="160" y="105" fill="#fda4af" font-size="11" font-weight="bold">Layer 3: Peta Tanah Lempung Labil</text>
+          <!-- Hasil Overlay -->
+          <text x="170" y="137" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">➔ Output: Peta Zona Rawan Longsor</text>
+        </svg>`,
+        caption: 'Gambar: Proses tumpang susun (Overlay) beberapa peta tematik dalam SIG.'
+      }
+    };
+
+    /* =========================================================================
+       3. BANK SOAL BESAR (18 SOAL PER MATERI POKOK = 54 SOAL TOTAL)
+          Setiap sesi mengambil 10 soal acak per materi pokok + mengacak opsi!
+       ========================================================================= */
+    const QUESTION_BANK = {
+      /* ---------------- MATERI 1: PEMAHAMAN PETA (18 SOAL) ---------------- */
+      peta: [
+        {
+          id: 'p1',
+          level: 'LOTS • C1 Mengingat',
+          topic: 'Komponen Peta',
+          question: 'Komponen peta yang berfungsi menunjukkan lokasi daerah yang dipetakan terhadap wilayah yang lebih luas di sekitarnya disebut...',
+          options: [
+            'Peta inset',
+            'Legenda peta',
+            'Orientasi utara',
+            'Garis astronomis',
+            'Lettering peta'
+          ],
+          correct: 0,
+          explanation: 'Peta inset adalah peta berukuran kecil yang disisipkan pada peta utama untuk menunjukkan posisi daerah yang dipetakan terhadap wilayah yang lebih luas (misalnya peta inset Pulau Sulawesi pada peta Kabupaten Luwu).'
+        },
+        {
+          id: 'p2',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Simbol & Lettering Peta',
+          question: 'Dalam kaidah kartografi (lettering), penulisan nama objek kenampakan perairan seperti sungai, danau, dan laut pada peta harus menggunakan...',
+          options: [
+            'Huruf miring (italic) berwarna biru',
+            'Huruf tegak kapital berwarna hitam',
+            'Huruf tebal tegak berwarna merah',
+            'Huruf kapital tegak berwarna hijau',
+            'Huruf sambung berwarna cokelat'
+          ],
+          correct: 0,
+          explanation: 'Aturan lettering kartografi menetapkan bahwa kenampakan hidrografi/perairan (sungai, laut, danau) ditulis dengan huruf miring (italic) berwarna biru.'
+        },
+        {
+          id: 'p3',
+          level: 'LOTS • C3 Menerapkan',
+          topic: 'Perhitungan Skala Peta',
+          question: 'Jarak antara Kota Belopa dan Kota Palopo pada sebuah peta berskala 1 : 250.000 adalah 24 cm. Berapakah jarak sebenarnya kedua kota tersebut di lapangan?',
+          options: [
+            '60 km',
+            '6 km',
+            '10,4 km',
+            '600 km',
+            '24 km'
+          ],
+          correct: 0,
+          explanation: 'Jarak Sebenarnya (JS) = Jarak Peta (JP) × Penyebut Skala = 24 cm × 250.000 = 6.000.000 cm. Diubah ke kilometer (dibagi 100.000) menjadi 60 km.'
+        },
+        {
+          id: 'p4',
+          level: 'LOTS • C3 Menerapkan',
+          topic: 'Skala & Garis Kontur',
+          visualKey: 'kontur',
+          question: 'Perhatikan peta topografi di atas! Jika selisih ketinggian antargaris kontur (Contour Interval) adalah 50 meter, berapakah skala peta topografi tersebut?',
+          options: [
+            '1 : 100.000',
+            '1 : 50.000',
+            '1 : 25.000',
+            '1 : 200.000',
+            '1 : 10.000'
+          ],
+          correct: 0,
+          explanation: 'Rumus Contour Interval (CI) = 1/2.000 × Penyebut Skala. Maka Penyebut Skala = CI × 2.000 = 50 × 2.000 = 100.000. Jadi skalanya adalah 1 : 100.000.'
+        },
+        {
+          id: 'p5',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Klasifikasi Peta',
+          question: 'Peta kepadatan penduduk, peta curah hujan, dan peta sebaran tambang nikel di Sulawesi Selatan termasuk ke dalam jenis...',
+          options: [
+            'Peta tematik (peta khusus)',
+            'Peta topografi',
+            'Peta korografi',
+            'Peta kadaster',
+            'Peta navigasi laut'
+          ],
+          correct: 0,
+          explanation: 'Peta tematik adalah peta yang menggambarkan informasi atau tema khusus tertentu di permukaan bumi (seperti kepadatan penduduk, curah hujan, atau persebaran tambang).'
+        },
+        {
+          id: 'p6',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Skala Peta Kadaster',
+          question: 'Badan Pertanahan Nasional (BPN) membuat peta sertifikat hak milik tanah warga dengan skala 1 : 2.500. Berdasarkan skalanya, peta tersebut termasuk jenis...',
+          options: [
+            'Peta kadaster',
+            'Peta skala besar',
+            'Peta skala sedang',
+            'Peta skala kecil',
+            'Peta geografis'
+          ],
+          correct: 0,
+          explanation: 'Peta kadaster memiliki skala sangat besar antara 1 : 100 hingga 1 : 5.000, biasanya digunakan untuk peta hak milik tanah dan perencanaan teknis detail.'
+        },
+        {
+          id: 'p7',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Proyeksi Peta',
+          visualKey: 'proyeksi',
+          question: 'Untuk memetakan wilayah Indonesia yang membentang di sekitar garis khatulistiwa agar distorsi luas dan bentuknya paling minimal, proyeksi peta yang paling sesuai adalah...',
+          options: [
+            'Proyeksi silinder normal (ekuator)',
+            'Proyeksi azimutal kutub',
+            'Proyeksi kerucut normal',
+            'Proyeksi zenithal miring',
+            'Proyeksi gnomonik kutub'
+          ],
+          correct: 0,
+          explanation: 'Proyeksi silinder menyinggung daerah ekuator (khatulistiwa), sehingga sangat tepat memetakan negara tropis seperti Indonesia dengan distorsi terkecil di sekitar ekuator.'
+        },
+        {
+          id: 'p8',
+          level: 'LOTS • C1 Mengingat',
+          topic: 'Syarat Peta Ideal',
+          question: 'Syarat geometrik peta yang mengharuskan luas daerah yang digambar pada peta harus sebanding dengan luas sebenarnya di permukaan bumi disebut...',
+          options: [
+            'Equivalent',
+            'Conform',
+            'Equidistant',
+            ' Azimuthal',
+            'Generalsasi'
+          ],
+          correct: 0,
+          explanation: 'Equivalent berarti luas di peta sebanding dengan luas sebenarnya; Conform berarti bentuk sama; Equidistant berarti jarak di peta sebanding dengan jarak sebenarnya.'
+        },
+        {
+          id: 'p9',
+          level: 'LOTS • C3 Menerapkan',
+          topic: 'Perbandingan Skala Peta',
+          question: 'Sebuah peta berskala 1 : 100.000 diperbesar menjadi 2 kali lipat menggunakan mesin fotokopi/GIS. Skala peta yang baru setelah diperbesar adalah...',
+          options: [
+            '1 : 50.000',
+            '1 : 200.000',
+            '1 : 25.000',
+            '1 : 400.000',
+            '1 : 100.000'
+          ],
+          correct: 0,
+          explanation: 'Jika peta diperbesar n kali, penyebut skalanya dibagi n. Jadi 100.000 ÷ 2 = 50.000, sehingga skalanya menjadi 1 : 50.000 (kenampakan objek tampak lebih besar dan detail).'
+        },
+        {
+          id: 'p10',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Analisis Garis Kontur',
+          visualKey: 'kontur',
+          question: 'Berdasarkan peta kontur di atas, tim SAR ingin membangun jalur evakuasi kendaraan logistik menuju puncak bukit 200 m dengan tanjakan yang paling landai. Jalur mana yang harus dipilih dan mengapa?',
+          options: [
+            'Lereng Barat, karena jarak antargaris kontur renggang yang menandakan kemiringan lereng landai',
+            'Lereng Timur, karena garis kontur rapat sehingga jarak tempuh menuju puncak lebih singkat',
+            'Lereng Timur, karena garis kontur rapat menunjukkan dataran rendah yang rata',
+            'Lereng Barat, karena garis kontur renggang menandakan tebing curam yang aman dari banjir',
+            'Kedua lereng sama saja karena memiliki ketinggian maksimum 200 meter'
+          ],
+          correct: 0,
+          explanation: 'Pada peta topografi, garis kontur yang renggang menunjukkan perubahan ketinggian berlangsung secara perlahan (lereng landai), sedangkan kontur yang rapat menunjukkan lereng curam/terjal.'
+        },
+        {
+          id: 'p11',
+          level: 'HOTS • C5 Mengevaluasi',
+          topic: 'Evaluasi Skala & Ketelitian Peta',
+          question: 'Pemerintah Kabupaten Luwu merencanakan pembangunan jaringan irigasi teknis persawahan di tingkat desa. Konsultan menyerahkan peta dasar berskala 1 : 500.000. Evaluasi yang tepat terhadap peta tersebut adalah...',
+          options: [
+            'Tidak layak digunakan karena skala terlalu kecil sehingga detail saluran irigasi dan batas petak sawah tidak terlihat',
+            'Sangat layak karena skala 1 : 500.000 mampu menampilkan lebar parit hingga ukuran sentimeter',
+            'Layak digunakan asalkan warna simbol pada legenda diubah menjadi lebih cerah',
+            'Tidak layak karena peta berskala besar hanya cocok untuk memetakan benua',
+            'Sangat layak karena semakin besar penyebut skala maka informasi peta semakin rinci'
+          ],
+          correct: 0,
+          explanation: 'Skala 1 : 500.000 adalah peta skala kecil (cakupan luas, informasi umum/generalisasi tinggi). Perencanaan irigasi teknis desa membutuhkan peta skala besar (misal 1 : 5.000 atau 1 : 10.000).'
+        },
+        {
+          id: 'p12',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Analisis Azimuth & Arah',
+          question: 'Seorang pendaki berjalan dari Pos 1 menuju Pos 2 dengan sudut azimuth 90° (arah Timur). Saat hendak kembali dari Pos 2 langsung menuju Pos 1, sudut back-azimuth yang harus dibidik pada kompas adalah...',
+          options: [
+            '270° (arah Barat)',
+            '180° (arah Selatan)',
+            '0° (arah Utara)',
+            '135° (arah Tenggara)',
+            '315° (arah Barat Laut)'
+          ],
+          correct: 0,
+          explanation: 'Aturan Back-Azimuth: jika azimuth < 180°, maka Back-Azimuth = Azimuth + 180°. Jadi 90° + 180° = 270° (arah Barat).'
+        },
+        {
+          id: 'p13',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Perhitungan Skala dari Peta Tanpa Skala',
+          question: 'Pada Peta X (tidak berskala), jarak titik P–Q adalah 5 cm. Pada Peta Y yang berskala 1 : 60.000, jarak titik P–Q yang sama adalah 15 cm. Berapakah skala Peta X?',
+          options: [
+            '1 : 180.000',
+            '1 : 20.000',
+            '1 : 30.000',
+            '1 : 120.000',
+            '1 : 90.000'
+          ],
+          correct: 0,
+          explanation: 'Rumus: P2 = (d1 / d2) × P1. Diketahui d1 = 15 cm (Peta Y), P1 = 60.000, d2 = 5 cm (Peta X). Maka P2 = (15 / 5) × 60.000 = 3 × 60.000 = 180.000. Jadi skala Peta X = 1 : 180.000.'
+        },
+        {
+          id: 'p14',
+          level: 'HOTS • C6 Mencipta/Merancang',
+          topic: 'Simbolisasi Kartografi Tematik',
+          question: 'Kamu ditugaskan merancang peta tematik interaktif untuk menampilkan: (1) jalur evakuasi tsunami, (2) lokasi titik kumpul aman, dan (3) zona genangan banjir. Kombinasi simbol peta yang paling tepat secara kartografis adalah...',
+          options: [
+            'Simbol garis untuk jalur evakuasi, simbol titik untuk lokasi titik kumpul, dan simbol area (poligon) untuk zona genangan',
+            'Simbol area untuk jalur evakuasi, simbol garis untuk titik kumpul, dan simbol titik untuk zona genangan',
+            'Simbol titik untuk ketiga objek agar tampilan peta terlihat seragam dan bersih',
+            'Simbol batang untuk jalur evakuasi dan simbol lingkaran untuk luas genangan',
+            'Simbol garis untuk semua objek dengan ketebalan yang sama'
+          ],
+          correct: 0,
+          explanation: 'Dalam kartografi, objek memanjang (jalan/jalur evakuasi) diwakili simbol garis; objek berlokasi spesifik (titik kumpul) diwakili simbol titik; dan objek berdimensi luas (zona genangan) diwakili simbol area/poligon.'
+        },
+        {
+          id: 'p15',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Garis Astronomis',
+          question: 'Garis khayal pada peta yang melintang sejajar ekuator dan berfungsi menentukan pembagian zona iklim matahari di permukaan bumi adalah...',
+          options: [
+            'Garis lintang (paralel)',
+            'Garis bujur (meridian)',
+            'Garis kontur',
+            'Garis isobar',
+            'Garis isotherm'
+          ],
+          correct: 0,
+          explanation: 'Garis lintang (paralel) membagi bumi menjadi belahan utara dan selatan serta menentukan pembagian iklim matahari (tropis, subtropis, sedang, dingin), sedangkan garis bujur menentukan pembagian waktu.'
+        },
+        {
+          id: 'p16',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Perhitungan Skala Lintang',
+          question: 'Pada sebuah peta, selisih jarak antara garis lintang 3° LS dan 4° LS terukur sepanjang 20 cm. Jika 1° di ekuator setara dengan 111 km di permukaan bumi, maka skala peta tersebut adalah...',
+          options: [
+            '1 : 555.000',
+            '1 : 1.110.000',
+            '1 : 222.000',
+            '1 : 55.500',
+            '1 : 2.220.000'
+          ],
+          correct: 0,
+          explanation: 'Selisih lintang = 4° - 3° = 1° = 111 km = 11.100.000 cm. Skala = JP / JS = 20 cm / 11.100.000 cm = 1 / 555.000 (1 : 555.000).'
+        },
+        {
+          id: 'p17',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Warna pada Peta',
+          question: 'Pada peta umum/topografi, gradasi warna hijau hingga kuning kecokelatan digunakan untuk menunjukkan perbedaan...',
+          options: [
+            'Ketinggian daratan (relief permukaan bumi)',
+            'Kedalaman dasar laut (batimetri)',
+            'Tingkat kepadatan penduduk',
+            'Curah hujan tahunan',
+            'Kepadatan jaringan jalan raya'
+          ],
+          correct: 0,
+          explanation: 'Simbol warna pada peta topografi mengikuti aturan hipsometrik: hijau untuk dataran rendah, kuning untuk dataran tinggi/perbukitan, cokelat tua untuk pegunungan tinggi, dan gradasi biru untuk kedalaman laut.'
+        },
+        {
+          id: 'p18',
+          level: 'HOTS • C5 Mengevaluasi',
+          topic: 'Proyeksi Peta Dunia',
+          question: 'Pada peta dunia yang menggunakan proyeksi Mercator (silinder), Pulau Greenland terlihat hampir seluas Benua Afrika, padahal luas sebenarnya Afrika sekitar 14 kali lebih luas dari Greenland. Fenomena ini terjadi karena...',
+          options: [
+            'Distorsi luas pada proyeksi silinder semakin membesar ke arah lintang tinggi (kutub)',
+            'Kesalahan pengukuran luas Benua Afrika oleh kartografer modern',
+            'Proyeksi Mercator hanya akurat untuk memetakan wilayah kutub utara',
+            'Greenland berada tepat di garis khatulistiwa sehingga mengalami pembesaran',
+            'Skala peta pada wilayah daratan selalu lebih kecil daripada lautan'
+          ],
+          correct: 0,
+          explanation: 'Proyeksi Mercator bersifat conform (mempertahankan bentuk dan sudut arah navigasi), tetapi mengalami distorsi luas yang ekstrem pada lintang tinggi mendekati kutub seperti Greenland.'
+        }
+      ],
+
+      /* ---------------- MATERI 2: PENGINDERAAN JAUH (18 SOAL) ---------------- */
+      inderaja: [
+        {
+          id: 'i1',
+          level: 'LOTS • C1 Mengingat',
+          topic: 'Definisi Penginderaan Jauh',
+          question: 'Ilmu dan seni untuk memperoleh informasi tentang suatu objek, daerah, atau fenomena melalui analisis data yang diperoleh dengan suatu alat tanpa kontak langsung dengan objek yang dikaji disebut...',
+          options: [
+            'Penginderaan jauh (Remote Sensing)',
+            'Kartografi digital',
+            'Fotogrametri terestris',
+            'Survei geodetik lapangan',
+            'Pemetaan kadaster'
+          ],
+          correct: 0,
+          explanation: 'Menurut Lillesand dan Kiefer, Penginderaan Jauh adalah ilmu dan seni memperoleh informasi objek/fenomena di permukaan bumi tanpa kontak langsung dengan objek tersebut.'
+        },
+        {
+          id: 'i2',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Komponen Penginderaan Jauh',
+          visualKey: 'inderaja',
+          question: 'Perhatikan skema sistem penginderaan jauh di atas! Komponen berlabel [B] memiliki peran penting dalam meneruskan sekaligus menghambat sebagian spektrum gelombang elektromagnetik melalui proses hamburan dan serapan. Komponen [B] adalah...',
+          options: [
+            'Atmosfer (Jendela Atmosfer)',
+            'Wahana satelit',
+            'Sensor fotografik',
+            'Stasiun bumi penerima data',
+            'Citra digital'
+          ],
+          correct: 0,
+          explanation: 'Atmosfer memengaruhi tenaga elektromagnetik melalui hamburan (scattering) dan serapan (absorption). Bagian spektrum yang mampu menembus atmosfer hingga ke sensor disebut jendela atmosfer.'
+        },
+        {
+          id: 'i3',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Sistem Inderaja Aktif vs Pasif',
+          question: 'Satelit Radar (seperti Sentinel-1) yang memancarkan gelombang mikro sendiri ke permukaan bumi lalu menangkap pantulannya kembali sehingga mampu merekam permukaan bumi meski tertutup awan tebal dan pada malam hari termasuk sistem...',
+          options: [
+            'Penginderaan jauh sistem aktif',
+            'Penginderaan jauh sistem pasif',
+            'Fotografi pankromatik',
+            'Citra inframerah termal pasif',
+            'Fotogrametri udara konvensional'
+          ],
+          correct: 0,
+          explanation: 'Sistem aktif membangkitkan sendiri sumber tenaga gelombang elektromagnetik (misalnya radar/LiDAR), sehingga tidak bergantung pada sinar matahari dan dapat menembus awan.'
+        },
+        {
+          id: 'i4',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Unsur Interpretasi Citra - Rona & Warna',
+          question: 'Pada citra foto pankromatik hitam-putih, objek sungai yang jernih dan dalam akan tampak dengan rona gelap, sedangkan atap seng pabrik yang baru tampak dengan rona sangat cerah. Perbedaan rona tersebut disebabkan oleh...',
+          options: [
+            'Perbedaan daya pantul (reflektansi) energi elektromagnetik oleh masing-masing objek',
+            'Perbedaan ketinggian terbang pesawat pemotret',
+            'Perbedaan sudut kemiringan kamera terhadap utara',
+            'Perbedaan skala peta dasar yang digunakan',
+            'Perbedaan jumlah penduduk di sekitar sungai'
+          ],
+          correct: 0,
+          explanation: 'Air jernih menyerap sebagian besar gelombang cahaya sehingga pantulannya kecil (rona gelap), sedangkan atap seng memantulkan hampir seluruh energi cahaya (rona cerah).'
+        },
+        {
+          id: 'i5',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Unsur Interpretasi Citra - Tekstur',
+          question: 'Pada sebuah foto udara, tajuk pohon kelapa sawit di area perkebunan tampak memiliki tingkat kekasaran rona yang seragam dan teratur, sedangkan hutan hujan tropis alami tampak bertekstur kasar dan tidak teratur. Unsur interpretasi yang digunakan adalah...',
+          options: [
+            'Tekstur',
+            'Bayangan',
+            'Situs',
+            'Asosiasi',
+            'Ukuran'
+          ],
+          correct: 0,
+          explanation: 'Tekstur adalah frekuensi perubahan rona pada citra (kasar, sedang, halus). Hutan heterogen bertekstur kasar, permukiman bertekstur sedang-kasar, dan sawah/lapangan rumput bertekstur halus.'
+        },
+        {
+          id: 'i6',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Unsur Interpretasi Citra - Asosiasi',
+          question: 'Sebuah bangunan memanjang dengan bentuk huruf I atau L pada citra dikenali sebagai sekolah karena di halamannya terdapat lapangan upacara dan tiang bendera. Pengenalan objek berdasarkan keterkaitannya dengan objek lain di sekitarnya disebut...',
+          options: [
+            'Asosiasi',
+            'Bayangan',
+            'Rona',
+            'Konvergensi bukti',
+            'Resolusi spasial'
+          ],
+          correct: 0,
+          explanation: 'Asosiasi adalah keterkaitan antara satu objek dengan objek lain (misalnya bangunan sekolah berasosiasi dengan lapangan upacara; stasiun kereta berasosiasi dengan jalur rel).'
+        },
+        {
+          id: 'i7',
+          level: 'LOTS • C1 Memahami',
+          topic: 'Jenis Citra Non-Foto',
+          question: 'Citra yang dibuat dengan menggunakan sensor bukan kamera dan memanfaatkan spektrum elektromagnetik di luar cahaya tampak (seperti gelombang mikro atau termal) disebut...',
+          options: [
+            'Citra non-foto',
+            'Foto udara pankromatik',
+            'Foto udara ortokromatik',
+            'Foto miring (oblique)',
+            'Foto vertikal'
+          ],
+          correct: 0,
+          explanation: 'Citra non-foto dihasilkan oleh sensor penyiam (scanner) atau radar pada wahana satelit/pesawat yang merekam spektrum tampak maupun non-tampak.'
+        },
+        {
+          id: 'i8',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Spektrum Inframerah Dekat',
+          question: 'Untuk memantau tingkat kesehatan vegetasi dan membedakan hutan sehat dengan tanaman yang terserang hama secara akurat, citra satelit memanfaatkan pantulan tinggi vegetasi pada...',
+          options: [
+            'Spektrum inframerah dekat (Near-Infrared)',
+            'Spektrum sinar gamma',
+            'Spektrum gelombang radio panjang',
+            'Spektrum sinar-X',
+            'Spektrum ultraviolet ekstrem'
+          ],
+          correct: 0,
+          explanation: 'Klorofil pada daun tanaman yang sehat memantulkan energi spektrum inframerah dekat (NIR) dengan sangat kuat, sehingga kondisi kesehatan vegetasi mudah dianalisis (misalnya lewat indeks NDVI).'
+        },
+        {
+          id: 'i9',
+          level: 'LOTS • C3 Menerapkan',
+          topic: 'Perhitungan Skala Foto Udara',
+          question: 'Sebuah pesawat pemotret udara terbang pada ketinggian 3.200 meter di atas permukaan laut untuk memotret wilayah dataran tinggi yang berada pada ketinggian 200 meter dpl. Jika panjang fokus kamera adalah 15 cm, berapakah skala foto udara tersebut?',
+          options: [
+            '1 : 20.000',
+            '1 : 21.333',
+            '1 : 15.000',
+            '1 : 30.000',
+            '1 : 45.000'
+          ],
+          correct: 0,
+          explanation: 'Rumus Skala Foto Udara: S = f / (H - h). Tinggi terbang efektif (H - h) = 3.200 m - 200 m = 3.000 m = 300.000 cm. Maka S = 15 cm / 300.000 cm = 1 / 20.000 (1 : 20.000).'
+        },
+        {
+          id: 'i10',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Analisis Interpretasi Citra Kebencanaan',
+          question: 'Pasca gempa bumi di wilayah pesisir, tim tanggap darurat menganalisis citra satelit resolusi tinggi. Ditemukan jembatan besar yang terputus di tengah sungai karena bagian tengah jembatan tidak lagi memunculkan bayangan di atas permukaan air sungai, sementara kedua pangkalnya masih memiliki bayangan. Unsur interpretasi utama yang membuktikan kerusakan tersebut adalah...',
+          options: [
+            'Bayangan (shadow) dan bentuk',
+            'Tekstur dan situs',
+            'Rona dan suhu termal',
+            'Pola aliran dan warna vegetasi',
+            'Asosiasi dan skala foto'
+          ],
+          correct: 0,
+          explanation: 'Bayangan sangat efektif untuk mengidentifikasi objek yang memiliki ketinggian atau struktur menjulang (seperti jembatan, menara, gedung). Hilangnya bayangan di bagian tengah jembatan menunjukkan struktur tersebut telah runtuh ke air.'
+        },
+        {
+          id: 'i11',
+          level: 'HOTS • C5 Mengevaluasi',
+          topic: 'Pemilihan Sensor untuk Pemantauan Banjir',
+          question: 'Saat puncak musim hujan, Kabupaten Luwu mengalami banjir bandang sementara langit tertutup awan kumulonimbus tebal selama beberapa hari. Pemantauan sebaran genangan banjir dari luar angkasa paling efektif dilakukan menggunakan...',
+          options: [
+            'Citra satelit radar (SAR / gelombang mikro aktif) karena mampu menembus tutupan awan',
+            'Foto udara kamera optik biasa karena menghasilkan warna alami yang indah',
+            'Citra satelit optik spektrum tampak karena awan terlihat transparan',
+            'Foto udara pankromatik hitam-putih pada malam hari tanpa lampu kilat',
+            'Citra ultraviolet karena pantulan air hujan sangat tinggi'
+          ],
+          correct: 0,
+          explanation: 'Sensor optik (cahaya tampak) terhalang oleh tutupan awan, sedangkan sensor radar aktif (Synthetic Aperture Radar / SAR) menggunakan gelombang mikro yang dapat menembus awan dan hujan.'
+        },
+        {
+          id: 'i12',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Analisis Situs & Pola Permukiman',
+          question: 'Pada citra satelit wilayah pesisir Teluk Bone, terlihat deretan permukiman penduduk yang memanjang mengikuti garis pantai dan jalan raya pesisir, dengan vegetasi bertekstur kasar berbentuk bintang di muara sungai (nipah/sagu). Unsur interpretasi yang menunjukkan lokasi permukiman terhadap bentang alam pantai adalah...',
+          options: [
+            'Situs dan pola',
+            'Rona dan bayangan',
+            'Ukuran dan suhu',
+            'Warna dan spektrum radar',
+            'Resolusi temporal dan radiometrik'
+          ],
+          correct: 0,
+          explanation: 'Situs adalah letak suatu objek terhadap bentang darat di sekitarnya (misalnya permukiman di pesisir pantai atau punggung bukit), sedangkan pola adalah susunan keruangan objek (memanjang/linear).'
+        },
+        {
+          id: 'i13',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Resolusi Citra Satelit',
+          question: 'Seorang peneliti ingin memantau perubahan luas tutupan hutan mangrove di pesisir Luwu setiap 5 hari sekali dalam rentang waktu 2 tahun. Spesifikasi resolusi citra satelit yang paling perlu diperhatikan peneliti tersebut adalah...',
+          options: [
+            'Resolusi temporal (kemampuan satelit merekam ulang wilayah yang sama secara berkala)',
+            'Resolusi radiometrik saja tanpa memperhatikan waktu perekaman',
+            'Ketinggian orbit satelit geostasioner di atas kutub',
+            'Ukuran panjang fokus kamera analog pesawat',
+            'Jumlah warna tinta saat mencetak citra ke kertas'
+          ],
+          correct: 0,
+          explanation: 'Resolusi temporal adalah frekuensi waktu perekaman ulang oleh satelit pada area yang sama (misalnya Sentinel-2 memiliki resolusi temporal 5 hari), sangat krusial untuk pemantauan perubahan dinamis (change detection).'
+        },
+        {
+          id: 'i14',
+          level: 'HOTS • C5 Mengevaluasi',
+          topic: 'Konvergensi Bukti Interpretasi',
+          question: 'Pada citra satelit tampak objek berbentuk persegi panjang luas, rona sangat cerah/putih, tekstur sangat halus, serta berasosiasi dengan jalur taksi pesawat dan bangunan terminal. Meskipun ukurannya mirip jalan tol, interpretator menyimpulkan objek tersebut adalah landasan pacu bandara (runway). Pendekatan ini disebut...',
+          options: [
+            'Konvergensi bukti (menggabungkan beberapa unsur interpretasi untuk mencapai kesimpulan akurat)',
+            'Distorsi geometrik citra satelit',
+            'Hamburan atmosferik Rayleigh',
+            'Generalisasi kartografis',
+            'Interpolasi spasial raster'
+          ],
+          correct: 0,
+          explanation: 'Konvergensi bukti adalah teknik memadukan berbagai unsur interpretasi (bentuk, ukuran, rona, tekstur, pola, asosiasi) untuk mempersempit kemungkinan dan memastikan identitas objek secara tepat.'
+        },
+        {
+          id: 'i15',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Wahana Penginderaan Jauh',
+          question: 'Penggunaan pesawat tanpa awak (UAV / Drone) dalam pemetaan wilayah desa memiliki keunggulan utama dibandingkan satelit orbit tinggi dalam hal...',
+          options: [
+            'Resolusi spasial sangat tinggi (detail hingga sentimeter) dan fleksibilitas waktu pemotretan',
+            'Cakupan wilayah satu benua dalam sekali pemotretan',
+            'Mampu mengorbit di luar atmosfer bumi selama puluhan tahun',
+            'Tidak terpengaruh sama sekali oleh angin kencang maupun hujan lebat',
+            'Dapat memotret tanpa menggunakan kamera atau sensor'
+          ],
+          correct: 0,
+          explanation: 'Drone (UAV) terbang rendah sehingga menghasilkan foto udara dengan resolusi spasial sangat tinggi (detail tajam) dan dapat diterbangkan kapan saja sesuai kebutuhan survei lokal.'
+        },
+        {
+          id: 'i16',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Citra Inframerah Termal',
+          question: 'Citra inframerah termal sangat bermanfaat dalam mitigasi bencana kebakaran hutan dan lahan gambut karena sensor ini bekerja dengan cara...',
+          options: [
+            'Merekam pancaran energi panas (suhu permukaan) dari titik api bawah permukaan meski tertutup asap tipis',
+            'Memantulkan cahaya lampu sorot dari satelit ke permukaan tanah',
+            'Mengukur ketinggian pohon berdasarkan panjang bayangan matahari',
+            'Menghitung jumlah curah hujan dari warna awan putih',
+            'Mendeteksi medan magnet batuan beku di dalam kerak bumi'
+          ],
+          correct: 0,
+          explanation: 'Sensor inframerah termal mendeteksi radiasi panas yang dipancarkan objek, sehingga titik panas (hotspot) kebakaran lahan gambut dapat terdeteksi lebih dini sebelum api membesar.'
+        },
+        {
+          id: 'i17',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Tahapan Interpretasi Citra',
+          question: 'Urutan tahapan kegiatan interpretasi citra penginderaan jauh yang benar dari awal hingga akhir adalah...',
+          options: [
+            'Deteksi → Identifikasi → Analisis → Deduksi',
+            'Analisis → Deteksi → Deduksi → Identifikasi',
+            'Deduksi → Identifikasi → Deteksi → Analisis',
+            'Identifikasi → Deduksi → Analisis → Deteksi',
+            'Deteksi → Deduksi → Analisis → Identifikasi'
+          ],
+          correct: 0,
+          explanation: 'Tahapan interpretasi citra: (1) Deteksi (pengamatan adanya objek), (2) Identifikasi (mengenali ciri objek berdasarkan 9 unsur), (3) Analisis (pengelompokan/pengukuran), dan (4) Deduksi (penarikan kesimpulan akhir).'
+        },
+        {
+          id: 'i18',
+          level: 'HOTS • C6 Mencipta/Merancang',
+          topic: 'Aplikasi Inderaja Kelautan',
+          question: 'Dinas Kelautan dan Perikanan ingin membantu nelayan menemukan zona potensi penangkapan ikan pelagis di perairan Teluk Bone secara efisien. Kombinasi data citra satelit yang paling tepat dianalisis adalah...',
+          options: [
+            'Citra suhu permukaan laut (SST) dan citra konsentrasi klorofil-a untuk mendeteksi zona upwelling',
+            'Citra foto udara bangunan pelabuhan dan jaringan jalan raya kota',
+            'Citra radar pemantau pergerakan kendaraan di jalan lintas provinsi',
+            'Citra inframerah untuk mendeteksi batas administrasi kecamatan',
+            'Foto udara pankromatik untuk menghitung jumlah perahu yang bersandar'
+          ],
+          correct: 0,
+          explanation: 'Zona upwelling kaya nutrisi ditandai dengan suhu permukaan laut (SST) yang lebih dingin dan konsentrasi klorofil-a (fitoplankton) yang tinggi, sehingga menjadi tempat berkumpulnya ikan.'
+        }
+      ],
+
+      /* ---------------- MATERI 3: SISTEM INFORMASI GEOGRAFIS / SIG (18 SOAL) ---------------- */
+      sig: [
+        {
+          id: 's1',
+          level: 'LOTS • C1 Mengingat',
+          topic: 'Komponen Utama SIG',
+          question: 'Komponen Sistem Informasi Geografis (SIG) yang berperan sebagai penggerak, pengelola sistem, perancang analisis spasial, dan pengambil keputusan adalah...',
+          options: [
+            'Manusia (Brainware / User)',
+            'Perangkat keras (Hardware)',
+            'Perangkat lunak (Software)',
+            'Data spasial (Spatial Data)',
+            'Server jaringan'
+          ],
+          correct: 0,
+          explanation: 'Komponen SIG terdiri dari Hardware, Software, Data, Metode, dan Manusia (Brainware). Tanpa brainware yang kompeten, perangkat keras dan lunak SIG tidak dapat menghasilkan analisis bermakna.'
+        },
+        {
+          id: 's2',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Subsistem Kerja SIG',
+          question: 'Proses digitasi peta analog menjadi peta digital, pemindaian (scanning), dan tabulasi data kependudukan ke dalam komputer termasuk ke dalam subsistem SIG pada tahap...',
+          options: [
+            'Masukan data (Data Input)',
+            'Manajemen data (Data Management)',
+            'Manipulasi dan analisis data',
+            'Keluaran data (Data Output)',
+            'Publikasi kartografis'
+          ],
+          correct: 0,
+          explanation: 'Subsistem masukan (Input) bertugas mengumpulkan, mempersiapkan, dan mengubah data spasial maupun atribut dari berbagai sumber ke dalam format digital yang dapat dibaca SIG.'
+        },
+        {
+          id: 's3',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Data Spasial Vektor vs Raster',
+          question: 'Model data spasial dalam SIG yang merepresentasikan fenomena permukaan bumi dalam bentuk susunan sel-sel grid atau piksel beraturan (seperti citra satelit dan foto udara) disebut...',
+          options: [
+            'Data raster',
+            'Data vektor',
+            'Data atribut',
+            'Data tabular',
+            'Data topologi poligon'
+          ],
+          correct: 0,
+          explanation: 'Data raster tersusun atas matriks sel/piksel (grid) yang masing-masing memiliki nilai koordinat dan nilai piksel, sedangkan data vektor menggunakan titik, garis, dan poligon.'
+        },
+        {
+          id: 's4',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Representasi Data Vektor',
+          question: 'Dalam basis data spasial vektor, fenomena lokasi menara BTS, jaringan sungai, dan batas wilayah kabupaten secara berturut-turut direpresentasikan dalam bentuk...',
+          options: [
+            'Titik (point), garis (line/polyline), dan area (polygon)',
+            'Garis (line), titik (point), dan piksel (raster)',
+            'Poligon (area), titik (point), dan garis (line)',
+            'Piksel (raster), garis (line), dan titik (point)',
+            'Titik (point), poligon (area), dan garis (line)'
+          ],
+          correct: 0,
+          explanation: 'Objek berdimensi nol (lokasi spesifik seperti menara BTS/sekolah) = Titik; objek berdimensi satu (memanjang seperti sungai/jalan) = Garis; objek berdimensi dua (wilayah administrasi) = Poligon.'
+        },
+        {
+          id: 's5',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Data Atribut SIG',
+          question: 'Pada lapisan (layer) peta persebaran SMA di Kabupaten Luwu, informasi berupa nama sekolah, jumlah siswa, akreditasi, dan alamat sekolah yang tersimpan dalam bentuk tabel disebut...',
+          options: [
+            'Data atribut (non-spasial)',
+            'Data spasial koordinat',
+            'Data topologi vektor',
+            'Data citra raster',
+            'Data proyeksi UTM'
+          ],
+          correct: 0,
+          explanation: 'Data atribut adalah data deskriptif (teks atau angka dalam tabel) yang menjelaskan karakteristik atau identitas dari setiap fitur spasial pada peta.'
+        },
+        {
+          id: 's6',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Analisis Buffering',
+          question: 'Pemerintah menetapkan aturan bahwa tidak boleh ada bangunan permanen dalam radius 50 meter dari bibir sungai besar untuk menjaga sempadan sungai. Teknik analisis spasial SIG yang digunakan untuk membuat zona radius tersebut adalah...',
+          options: [
+            'Buffering',
+            'Overlay (tumpang susun)',
+            'Networking (analisis jaringan)',
+            'Klasifikasi terbimbing',
+            'Interpolasi kontur'
+          ],
+          correct: 0,
+          explanation: 'Buffering adalah teknik analisis spasial yang menghasilkan poligon baru berbentuk zona penyangga dengan jarak/radius tertentu di sekeliling fitur titik, garis, atau poligon.'
+        },
+        {
+          id: 's7',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Perangkat Lunak SIG',
+          question: 'Manakah di antara pilihan berikut yang merupakan perangkat lunak (software) khusus pengolah Sistem Informasi Geografis?',
+          options: [
+            'QGIS dan ArcGIS',
+            'CorelDRAW dan Adobe Illustrator',
+            'Microsoft Excel dan SPSS',
+            'AutoCAD 2D dan SketchUp',
+            'Blender dan Adobe Premiere'
+          ],
+          correct: 0,
+          explanation: 'QGIS (open-source) dan ArcGIS adalah perangkat lunak SIG profesional yang dirancang untuk menginput, mengelola, menganalisis, dan memvisualisasikan data geospasial.'
+        },
+        {
+          id: 's8',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Keunggulan SIG',
+          question: 'Keunggulan utama Sistem Informasi Geografis (SIG) dibandingkan pemetaan manual konvensional di atas kertas adalah...',
+          options: [
+            'Data spasial dan atribut mudah diperbarui, digabungkan (overlay), serta dianalisis secara cepat dan interaktif',
+            'Tidak memerlukan sumber listrik maupun perangkat komputer',
+            'Data peta tidak akan pernah mengalami perubahan meskipun terjadi bencana alam',
+            'Semua proses analisis berjalan otomatis tanpa memerlukan keahlian manusia',
+            'Hanya mampu menampilkan satu tema peta dalam satu waktu'
+          ],
+          correct: 0,
+          explanation: 'SIG memungkinkan pembaruan data secara cepat, penyimpanan basis data terintegrasi, tumpang susun (overlay) banyak layer, serta pemodelan spasial yang efisien.'
+        },
+        {
+          id: 's9',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Analisis Overlay Spasial',
+          visualKey: 'overlay_sig',
+          question: 'Perhatikan ilustrasi di atas! Dinas PUPR dan BPBD melakukan tumpang susun (overlay) antara peta curah hujan tinggi, peta kemiringan lereng >40%, dan peta jenis tanah lempung labil. Hasil irisan ketiga parameter tersebut sangat bermanfaat untuk...',
+          options: [
+            'Menentukan zona prioritas mitigasi bencana tanah longsor dan relokasi permukiman rawan',
+            'Menentukan lokasi pembangunan pelabuhan peti kemas di pesisir pantai',
+            'Menghitung jumlah wisatawan yang berkunjung ke kawasan pegunungan',
+            'Menentukan rute tercepat pengiriman logistik di jalan tol perkotaan',
+            'Memetakan persebaran terumbu karang di perairan dangkal'
+          ],
+          correct: 0,
+          explanation: 'Irisan wilayah dengan curah hujan tinggi, lereng sangat curam (>40%), dan tanah labil merupakan indikator utama kawasan berisiko tinggi tanah longsor.'
+        },
+        {
+          id: 's10',
+          level: 'HOTS • C5 Mengevaluasi',
+          topic: 'Studi Kasus Pemilihan Lokasi (Scoring & Overlay)',
+          question: 'Seorang investor ingin membangun pabrik pengolahan hasil pertanian ramah lingkungan dengan syarat: (1) berada di luar kawasan hutan lindung, (2) berjarak maksimal 500 meter dari jalan raya utama, dan (3) berada pada kemiringan lereng landai (<8%). Urutan langkah analisis SIG yang paling tepat adalah...',
+          options: [
+            'Buffering 500 m dari jalan raya → Reklasifikasi kemiringan lereng (<8%) → Overlay (Intersect & Erase) dengan peta kawasan hutan lindung',
+            'Buffering 500 m dari hutan lindung → Menghapus jaringan jalan raya → Mencetak peta topografi',
+            'Overlay seluruh wilayah kabupaten → Membangun pabrik di lereng >40% agar bebas banjir',
+            'Networking rute terpendek → Menghapus data atribut kemiringan lereng → Digitasi ulang',
+            'Klasifikasi citra awan → Buffering kawasan permukiman padat → Overlay sungai'
+          ],
+          correct: 0,
+          explanation: 'Analisis kesesuaian lahan dilakukan dengan membuat buffer 500 m dari jalan utama, menyeleksi lereng landai (<8%), lalu melakukan overlay (irisan/intersect) dan mengeliminasi (erase) area hutan lindung.'
+        },
+        {
+          id: 's11',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Analisis Jaringan (Network Analysis)',
+          question: 'Saat terjadi kecelakaan lalu lintas di jalan poros utama, operator ambulans rumah sakit menggunakan aplikasi berbasis SIG untuk mencari rute tercepat menuju lokasi kejadian dengan mempertimbangkan kemacetan dan jalan satu arah. Fitur analisis SIG yang bekerja pada sistem tersebut adalah...',
+          options: [
+            'Network analysis (analisis jaringan)',
+            'Buffering poligon',
+            'Interpolasi IDW',
+            'Overlay raster',
+            'Digitasi on-screen'
+          ],
+          correct: 0,
+          explanation: 'Network analysis digunakan untuk memecahkan permasalahan berbasis jaringan garis (jalan, pipa, jaringan listrik), seperti pencarian rute tercepat/terpendek (shortest path) dan area layanan.'
+        },
+        {
+          id: 's12',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Data Atribut & Query Spasial',
+          question: 'Dalam basis data SIG kependudukan kecamatan, seorang analis menjalankan perintah query: "Jumlah_Balita > 500 AND Fasilitas_Posyandu = 0". Tujuan dari analisis spasial berbasis atribut tersebut adalah...',
+          options: [
+            'Mengidentifikasi desa-desa dengan populasi balita tinggi yang belum memiliki fasilitas Posyandu sebagai prioritas pembangunan kesehatan',
+            'Menghapus data balita di desa yang sudah memiliki banyak fasilitas kesehatan',
+            'Menghitung luas wilayah kecamatan berdasarkan jumlah bangunan sekolah',
+            'Mengubah format data vektor batas desa menjadi citra satelit raster',
+            'Menentukan jalur evakuasi tsunami di wilayah pesisir'
+          ],
+          correct: 0,
+          explanation: 'Query atribut dalam SIG memungkinkan seleksi lokasi geografis berdasarkan kriteria tabel tertentu untuk mendukung pengambilan keputusan pembangunan yang tepat sasaran.'
+        },
+        {
+          id: 's13',
+          level: 'HOTS • C5 Mengevaluasi',
+          topic: 'Kualitas & Topologi Data Spasial',
+          question: 'Saat melakukan digitasi batas antarkecamatan di perangkat lunak SIG, ditemukan adanya celah kosong (gap) dan tumpang tindih (overlap) poligon antarwilayah yang berbatasan. Dampak fatal jika kesalahan topologi ini tidak diperbaiki adalah...',
+          options: [
+            'Perhitungan luas wilayah administratif menjadi tidak akurat dan hasil analisis overlay menghasilkan poligon semu (sliver)',
+            'Warna peta pada layar monitor berubah menjadi hitam-putih secara permanen',
+            'Perangkat lunak SIG tidak dapat dibuka kembali di komputer manapun',
+            'Koordinat lintang dan bujur bumi bergeser secara fisik di lapangan',
+            'Data tabel atribut terhapus otomatis dari harddisk'
+          ],
+          correct: 0,
+          explanation: 'Aturan topologi (seperti must not overlap dan must not have gaps) menjaga integritas geometris data vektor agar perhitungan luas dan operasi overlay bebas dari kesalahan sliver polygon.'
+        },
+        {
+          id: 's14',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'SIG untuk Mitigasi Bencana Banjir',
+          question: 'Untuk memetakan wilayah permukiman yang paling terdampak jika muka air sungai meluap setinggi 2 meter dari permukaan normal, pemodelan SIG yang paling akurat dilakukan dengan mengombinasikan data batas sungai dan...',
+          options: [
+            'Digital Elevation Model (DEM) resolusi tinggi untuk menyimulasikan genangan berdasarkan elevasi',
+            'Peta batas kode pos dan peta jalur penerbangan domestik',
+            'Peta persebaran jenis batuan beku berumur purba',
+            'Data atribut jumlah kendaraan bermotor di kabupaten',
+            'Peta proyeksi azimutal kutub utara'
+          ],
+          correct: 0,
+          explanation: 'Digital Elevation Model (DEM) menyimpan data ketinggian permukaan bumi secara kontinu, sehingga sangat akurat untuk menyimulasikan tinggi genangan air (flood inundation modeling).'
+        },
+        {
+          id: 's15',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Sumber Data SIG',
+          question: 'Data yang diperoleh langsung melalui pengukuran GPS di lapangan, wawancara survei sosial ekonomi, atau pencatatan curah hujan di stasiun klimatologi disebut...',
+          options: [
+            'Data terestris (data lapangan)',
+            'Data penginderaan jauh',
+            'Data citra satelit radar',
+            'Data peta analog lama',
+            'Data kartografis sekunder'
+          ],
+          correct: 0,
+          explanation: 'Sumber data SIG berasal dari: (1) Data terestris/lapangan (GPS, survei langsung), (2) Data peta analog yang didigitasi, dan (3) Data penginderaan jauh (citra satelit & foto udara).'
+        },
+        {
+          id: 's16',
+          level: 'HOTS • C6 Mencipta/Merancang',
+          topic: 'Perancangan WebGIS Pariwisata',
+          question: 'Siswa SMAN 1 LUWU merancang proyek WebGIS "Pesona Wisata Kabupaten Luwu" untuk membantu wisatawan merencanakan perjalanan. Fitur interaktif SIG paling fungsional yang sebaiknya diintegrasikan ke dalam WebGIS tersebut adalah...',
+          options: [
+            'Peta titik lokasi wisata lengkap dengan data atribut (foto, harga tiket, jam buka) serta fitur routing jarak dari posisi pengguna',
+            'Hanya gambar pindaian peta kertas statis tanpa fitur zoom atau informasi lokasi',
+            'Tabel angka koordinat mentah tanpa tampilan visual peta sama sekali',
+            'Peta dunia skala 1 : 50.000.000 yang hanya menampilkan nama-nama benua',
+            'Daftar nomor telepon tanpa keterangan lokasi geografis objek wisata'
+          ],
+          correct: 0,
+          explanation: 'WebGIS modern memadukan visualisasi spasial interaktif (zoom/pan), informasi atribut multimedia pada setiap titik lokasi, dan analisis jaringan rute (routing) bagi pengguna.'
+        },
+        {
+          id: 's17',
+          level: 'LOTS • C2 Memahami',
+          topic: 'Subsistem Keluaran (Output) SIG',
+          question: 'Hasil akhir pengolahan SIG yang disajikan kepada pengguna dalam bentuk peta cetak, peta digital interaktif (WebGIS), grafik statistik, maupun model 3D termasuk ke dalam subsistem...',
+          options: [
+            'Keluaran data (Data Output)',
+            'Masukan data (Data Input)',
+            'Manajemen basis data',
+            'Digitasi raster ke vektor',
+            'Koreksi radiometrik'
+          ],
+          correct: 0,
+          explanation: 'Subsistem Data Output menampilkan dan menyajikan hasil analisis geospasial dalam berbagai format yang komunikatif seperti peta tematik, tabel, grafik, maupun aplikasi WebGIS.'
+        },
+        {
+          id: 's18',
+          level: 'HOTS • C4 Menganalisis',
+          topic: 'Perbandingan Vektor vs Raster dalam Analisis',
+          question: 'Seorang analis SIG memilih menggunakan format data RASTER daripada vektor saat memodelkan persebaran suhu udara dan tingkat kemiringan lereng secara kontinu di seluruh wilayah pegunungan. Alasan ilmiah di balik pemilihan tersebut adalah...',
+          options: [
+            'Data raster merepresentasikan variasi nilai fenomena alam yang berubah secara kontinu di setiap sel/piksel permukaan bumi',
+            'Data raster memiliki ukuran file yang selalu lebih kecil daripada tabel teks',
+            'Data vektor tidak mampu menyimpan informasi koordinat lintang dan bujur',
+            'Data raster hanya terdiri dari simbol titik dan garis lurus',
+            'Data vektor tidak dapat digunakan pada komputer modern'
+          ],
+          correct: 0,
+          explanation: 'Fenomena alam yang bersifat kontinu (elevasi/DEM, kemiringan lereng, suhu, curah hujan) paling efektif dimodelkan dengan struktur sel grid (raster), sedangkan batas tegas (jalan, persil tanah) cocok dengan vektor.'
+        }
+      ]
+    };
+
+    /* =========================================================================
+       4. KONTEN BUKU SAKU GEOGRAFI (MATERI RINGKAS INTERAKTIF)
+       ========================================================================= */
+    const POCKET_BOOK_DATA = {
+      peta: `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+            <h4 class="font-extrabold text-emerald-300 text-base mb-1">1. Pengertian & Komponen Peta</h4>
+            <p><strong>Peta</strong> adalah gambaran konvensional permukaan bumi yang diperkecil dengan skala tertentu pada bidang datar dan dilengkapi simbol-simbol.</p>
+            <ul class="list-disc list-inside mt-2 space-y-1 text-slate-300">
+              <li><strong>Judul Peta:</strong> Mencerminkan isi dan lokasi peta.</li>
+              <li><strong>Skala Peta:</strong> Perbandingan jarak di peta dengan jarak sebenarnya di lapangan.</li>
+              <li><strong>Orientasi:</strong> Petunjuk arah mata angin (umumnya Utara di atas).</li>
+              <li><strong>Legenda:</strong> Keterangan arti simbol titik, garis, area, dan warna.</li>
+              <li><strong>Peta Inset:</strong> Peta kecil penyisip untuk menunjukkan posisi daerah terhadap wilayah yang lebih luas.</li>
+              <li><strong>Garis Astronomis:</strong> Garis lintang (iklim) & garis bujur (waktu).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700">
+            <h4 class="font-extrabold text-amber-300 text-base mb-1">2. Rumus Penting Peta</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-300">
+              <li><strong>Skala Peta:</strong> <code class="text-emerald-300">Skala = Jarak Peta (JP) ÷ Jarak Sebenarnya (JS)</code></li>
+              <li><strong>Contour Interval (CI):</strong> <code class="text-emerald-300">CI = (1 / 2.000) × Penyebut Skala</code></li>
+              <li><strong>Kontur Rapat</strong> = Lereng Curam/Terjal | <strong>Kontur Renggang</strong> = Lereng Landai.</li>
+              <li><strong>Proyeksi Peta:</strong> <em>Silinder</em> (cocok untuk ekuator/Indonesia), <em>Kerucut</em> (lintang sedang), <em>Azimutal</em> (kutub).</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      inderaja: `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30">
+            <h4 class="font-extrabold text-sky-300 text-base mb-1">1. Komponen Sistem Penginderaan Jauh</h4>
+            <p>Perolehan informasi objek di permukaan bumi tanpa kontak langsung melalui alur: <strong>Sumber Tenaga</strong> (Matahari/Radar) → <strong>Atmosfer</strong> (Jendela Atmosfer) → <strong>Interaksi dengan Objek</strong> → <strong>Sensor & Wahana</strong> (Satelit/Pesawat/Drone) → <strong>Perolehan Data Citra</strong> → <strong>Pengguna Data</strong>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700">
+            <h4 class="font-extrabold text-amber-300 text-base mb-1">2. Sembilan Unsur Interpretasi Citra</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>1. Rona & Warna:</strong> Tingkat kecerahan objek (air jernih = gelap; atap seng = cerah).</div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>2. Bentuk:</strong> Kerangka objek (gedung sekolah = L/U; gunung api = kerucut).</div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>3. Ukuran:</strong> Luas/panjang/tinggi (lapangan bola vs lapangan tenis).</div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>4. Tekstur:</strong> Kasar/sedang/halus (hutan alam = kasar; sawah = halus).</div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>5. Pola:</strong> Susunan keruangan (permukiman memanjang jalan/sungai).</div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>6. Bayangan:</strong> Menunjukkan tinggi objek (menara, jembatan, tebing).</div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>7. Situs:</strong> Letak objek terhadap bentang alam (permukiman di pesisir).</div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80"><strong>8. Asosiasi:</strong> Keterkaitan objek (stasiun kereta berasosiasi dengan rel).</div>
+            </div>
+          </div>
+        </div>
+      `,
+      sig: `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+            <h4 class="font-extrabold text-amber-300 text-base mb-1">1. Komponen & Subsistem SIG</h4>
+            <p><strong>Komponen SIG:</strong> Perangkat Keras (Hardware), Perangkat Lunak (Software: QGIS/ArcGIS), Data Geospasial, Metode, dan Manusia (Brainware).</p>
+            <p class="mt-1.5"><strong>4 Subsistem Kerja SIG:</strong> Input Data → Manajemen Data → Manipulasi & Analisis Data → Output Data.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700">
+            <h4 class="font-extrabold text-emerald-300 text-base mb-1">2. Jenis Data & Teknik Analisis Spasial</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-300">
+              <li><strong>Data Spasial Vektor:</strong> Titik (lokasi sekolah/BTS), Garis (jalan/sungai), Poligon/Area (batas desa/danau).</li>
+              <li><strong>Data Spasial Raster:</strong> Susunan sel piksel/grid (citra satelit, DEM ketinggian).</li>
+              <li><strong>Data Atribut:</strong> Data tabel deskriptif (nama wilayah, jumlah penduduk).</li>
+              <li><strong>Overlay (Tumpang Susun):</strong> Menggabungkan beberapa layer peta untuk menghasilkan informasi baru (misal peta rawan longsor).</li>
+              <li><strong>Buffering:</strong> Membuat zona radius penyangga di sekitar objek (misal sempadan sungai 50 m).</li>
+              <li><strong>Network Analysis:</strong> Analisis jaringan jalan untuk mencari rute tercepat/terpendek.</li>
+            </ul>
+          </div>
+        </div>
+      `
+    };
+
+    /* =========================================================================
+       5. STATE APLIKASI & LOGIKA PERMAINAN
+       ========================================================================= */
+    const ZONE_META = {
+      peta: {
+        badge: 'ZONA 1 • PULAU KARTOGRAFI',
+        title: 'Pulau Kartografi: Pemahaman Peta',
+        shortTitle: 'Pemahaman Peta',
+        color: 'emerald'
+      },
+      inderaja: {
+        badge: 'ZONA 2 • MENARA SATELIT',
+        title: 'Menara Satelit: Penginderaan Jauh',
+        shortTitle: 'Penginderaan Jauh',
+        color: 'sky'
+      },
+      sig: {
+        badge: 'ZONA 3 • PUSAT KOMANDO SPASIAL',
+        title: 'Pusat Komando: Sistem Informasi Geografis',
+        shortTitle: 'Sistem Informasi Geografis',
+        color: 'amber'
+      }
+    };
+
+    let gameState = {
+      student: {
+        name: '',
+        className: '',
+        absen: ''
+      },
+      zones: {
+        peta: { completed: false, bestScore: 0, lastCorrect: 0 },
+        inderaja: { completed: false, bestScore: 0, lastCorrect: 0 },
+        sig: { completed: false, bestScore: 0, lastCorrect: 0 }
+      },
+      totalXP: 0,
+      currentArena: {
+        zoneKey: null,
+        questions: [],
+        currentIndex: 0,
+        scorePoints: 0,
+        correctCount: 0,
+        hearts: 5,
+        streak: 0,
+        answered: false
+      }
+    };
+
+    // Fungsi Utilitas Fisher-Yates Shuffle (Acak Array Sempurna)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Navigasi Layar
+    function showScreen(screenId) {
+      const screens = ['screenWelcome', 'screenWorldMap', 'screenQuizArena', 'screenZoneResult', 'screenCertificate'];
+      screens.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Submit Form Peserta Didik
+    function handleStartAdventure(e) {
+      e.preventDefault();
+      playSound('click');
+
+      const nameVal = document.getElementById('inputFullName').value.trim();
+      const classVal = document.getElementById('inputClass').value.trim();
+      const absenVal = document.getElementById('inputAbsen').value.trim();
+
+      if (!nameVal || !classVal || !absenVal) {
+        showToast('Mohon lengkapi Nama, Kelas, dan Nomor Absen terlebih dahulu!', '⚠️');
+        return;
+      }
+
+      gameState.student = {
+        name: nameVal,
+        className: classVal,
+        absen: absenVal
+      };
+
+      // Update Navbar & Map Greeting
+      document.getElementById('navStudentName').textContent = nameVal;
+      document.getElementById('navStudentClass').textContent = classVal;
+      document.getElementById('navStudentBadge').classList.remove('hidden');
+      document.getElementById('navStudentBadge').classList.add('flex');
+      document.getElementById('mapWelcomeName').textContent = nameVal;
+
+      updateWorldMapUI();
+      showScreen('screenWorldMap');
+      showToast(`Selamat datang, ${nameVal}! Pilih pulau pertama untuk dijelajahi.`, '🧭');
+    }
+
+    // Memperbarui Tampilan Peta Dunia & Status Progres
+    function updateWorldMapUI() {
+      const zoneKeys = ['peta', 'inderaja', 'sig'];
+      let completedCount = 0;
+      let totalScoreSum = 0;
+      let totalCorrectQuestions = 0;
+
+      zoneKeys.forEach(key => {
+        const z = gameState.zones[key];
+        const badgeEl = document.getElementById(`badgeStatus_${key}`);
+        const scoreEl = document.getElementById(`scoreText_${key}`);
+        const btnEl = document.getElementById(`btnStart_${key}`);
+
+        if (z.completed) {
+          completedCount++;
+          totalScoreSum += z.bestScore;
+          totalCorrectQuestions += z.lastCorrect;
+          badgeEl.textContent = '✓ Selesai';
+          badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          scoreEl.textContent = `${z.bestScore} / 100`;
+          btnEl.innerHTML = `<span>Mainkan Lagi (Soal Acak)</span><span>🔄</span>`;
+        } else {
+          badgeEl.textContent = 'Belum Dijelajahi';
+          badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+          scoreEl.textContent = '- / 100';
+        }
+      });
+
+      const avgScore = completedCount > 0 ? Math.round(totalScoreSum / 3) : 0;
+      const progressPct = Math.round((completedCount / 3) * 100);
+
+      document.getElementById('statTotalXP').textContent = gameState.totalXP;
+      document.getElementById('statZonesCompleted').textContent = `${completedCount} / 3`;
+      document.getElementById('statAverageScore').textContent = avgScore;
+      document.getElementById('overallProgressBar').style.width = `${progressPct}%`;
+      document.getElementById('overallProgressText').textContent = `${progressPct}% (${completedCount * 10} dari 30 Soal Diselesaikan)`;
+
+      // Buka Kunci Sertifikat jika 3 Zona selesai
+      const btnCert = document.getElementById('btnOpenCertificate');
+      const lockIcon = document.getElementById('certLockIcon');
+      const bannerTitle = document.getElementById('certBannerTitle');
+      const bannerDesc = document.getElementById('certBannerDesc');
+      const bannerBox = document.getElementById('certificateUnlockBanner');
+
+      if (completedCount === 3) {
+        btnCert.disabled = false;
+        btnCert.className = 'w-full sm:w-auto px-6 py-3.5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 shadow-lg cursor-pointer glow-emerald';
+        lockIcon.textContent = '🏆';
+        lockIcon.className = 'w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0';
+        bannerBox.className = 'rounded-3xl p-5 sm:p-6 border-2 border-amber-400/60 bg-gradient-to-r from-[#132a46] to-[#1e3a5f] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl';
+        bannerTitle.textContent = 'Selamat! Sertifikat Kelulusanmu Telah Terbuka!';
+        bannerTitle.className = 'text-base sm:text-lg font-extrabold text-amber-300';
+        bannerDesc.textContent = 'Kamu telah menaklukkan seluruh materi Teknologi Geografi Kelas X. Klik tombol di samping untuk mencetak atau mengunduh sertifikat.';
+      }
+    }
+
+    // Memulai Kuis pada Zona Tertentu (Mengambil 10 Soal Acak & Mengacak Opsi Jawaban)
+    function startZoneQuiz(zoneKey) {
+      playSound('click');
+
+      // Ambil 10 soal acak dari bank soal zona tersebut
+      const rawBank = QUESTION_BANK[zoneKey];
+      const selectedTen = shuffleArray(rawBank).slice(0, 10).map(q => {
+        // Acak posisi pilihan jawaban sambil menjaga indeks jawaban benar
+        const indexedOptions = q.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === q.correct
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        return {
+          ...q,
+          shuffledOptions
+        };
+      });
+
+      gameState.currentArena = {
+        zoneKey,
+        questions: selectedTen,
+        currentIndex: 0,
+        scorePoints: 0,
+        correctCount: 0,
+        hearts: 5,
+        streak: 0,
+        answered: false
+      };
+
+      const meta = ZONE_META[zoneKey];
+      document.getElementById('arenaZoneBadge').textContent = meta.badge;
+      document.getElementById('arenaZoneTitle').textContent = meta.title;
+
+      renderArenaQuestion();
+      showScreen('screenQuizArena');
+    }
+
+    // Render Soal ke Layar Arena
+    function renderArenaQuestion() {
+      const arena = gameState.currentArena;
+      const q = arena.questions[arena.currentIndex];
+      arena.answered = false;
+
+      // Update Header Arena
+      document.getElementById('arenaQuestionNum').textContent = arena.currentIndex + 1;
+      document.getElementById('arenaProgressBar').style.width = `${((arena.currentIndex + 1) / 10) * 100}%`;
+
+      // Update Kompas Energi (Nyawa)
+      let heartsHTML = '';
+      for (let i = 0; i < 5; i++) {
+        heartsHTML += i < arena.hearts ? '<span>🧭</span>' : '<span class="opacity-25 grayscale">🧭</span>';
+      }
+      document.getElementById('arenaHeartsContainer').innerHTML = heartsHTML;
+
+      // Update Streak
+      const streakBox = document.getElementById('arenaStreakBox');
+      if (arena.streak >= 2) {
+        streakBox.classList.remove('hidden');
+        streakBox.classList.add('flex');
+        document.getElementById('arenaStreakCount').textContent = `${arena.streak}x Streak`;
+      } else {
+        streakBox.classList.add('hidden');
+        streakBox.classList.remove('flex');
+      }
+
+      // Badge LOTS vs HOTS
+      const levelBadge = document.getElementById('questionLevelBadge');
+      levelBadge.textContent = q.level;
+      if (q.level.startsWith('HOTS')) {
+        levelBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else {
+        levelBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-sky-500/20 text-sky-300 border border-sky-500/40';
+      }
+
+      document.getElementById('questionTopicBadge').textContent = q.topic;
+
+      // Visual SVG Pendukung (jika ada)
+      const visContainer = document.getElementById('questionVisualContainer');
+      if (q.visualKey && VISUAL_DIAGRAMS[q.visualKey]) {
+        visContainer.classList.remove('hidden');
+        document.getElementById('questionVisualSvg').innerHTML = VISUAL_DIAGRAMS[q.visualKey].svg;
+        document.getElementById('questionVisualCaption').textContent = VISUAL_DIAGRAMS[q.visualKey].caption;
+      } else {
+        visContainer.classList.add('hidden');
+      }
+
+      // Teks Pertanyaan
+      document.getElementById('questionText').textContent = `${arena.currentIndex + 1}. ${q.question}`;
+
+      // Render 5 Pilihan Jawaban (A, B, C, D, E)
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700/90 hover:border-emerald-400/60 transition flex items-start gap-3.5 group active:scale-[0.99]';
+        btn.onclick = () => handleSelectOption(idx, btn);
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-800 group-hover:bg-emerald-500 group-hover:text-slate-950 border border-slate-600 flex items-center justify-center font-extrabold text-xs sm:text-sm text-slate-200 shrink-0 transition">
+            ${letters[idx]}
+          </span>
+          <span class="text-xs sm:text-sm font-medium text-slate-200 group-hover:text-white pt-1 leading-relaxed">
+            ${opt.text}
+          </span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Sembunyikan Kotak Feedback
+      document.getElementById('feedbackBox').classList.add('hidden');
+    }
+
+    // Menangani Pilihan Jawaban Siswa
+    function handleSelectOption(selectedIndex, selectedBtn) {
+      const arena = gameState.currentArena;
+      if (arena.answered) return;
+      arena.answered = true;
+
+      const q = arena.questions[arena.currentIndex];
+      const chosenOption = q.shuffledOptions[selectedIndex];
+      const allButtons = document.getElementById('optionsContainer').querySelectorAll('button');
+
+      // Kunci semua tombol pilihan dan sorot jawaban benar & salah
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-slate-800', 'hover:border-emerald-400/60');
+        const optObj = q.shuffledOptions[idx];
+        const badgeSpan = btn.querySelector('span:first-child');
+
+        if (optObj.isCorrect) {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 flex items-start gap-3.5';
+          badgeSpan.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center font-extrabold text-xs sm:text-sm shrink-0';
+          badgeSpan.textContent = '✓';
+        } else if (idx === selectedIndex && !optObj.isCorrect) {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-400 flex items-start gap-3.5';
+          badgeSpan.className = 'w-8 h-8 rounded-xl bg-rose-500 text-white flex items-center justify-center font-extrabold text-xs sm:text-sm shrink-0';
+          badgeSpan.textContent = '✕';
+        } else {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/40 border border-slate-800 opacity-60 flex items-start gap-3.5';
+        }
+      });
+
+      // Tampilkan Kotak Pembahasan
+      const fbBox = document.getElementById('feedbackBox');
+      const fbIcon = document.getElementById('feedbackIcon');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbExp = document.getElementById('feedbackExplanation');
+
+      if (chosenOption.isCorrect) {
+        playSound('correct');
+        arena.correctCount++;
+        arena.streak++;
+        const isHots = q.level.startsWith('HOTS');
+        const earnedXP = (isHots ? 35 : 25) + (arena.streak >= 2 ? 10 : 0);
+        gameState.totalXP += earnedXP;
+
+        fbBox.className = 'rounded-2xl p-4 sm:p-5 border-2 border-emerald-500/50 bg-emerald-950/40 transition-all animate-pop';
+        fbIcon.className = 'w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center text-lg shrink-0 font-extrabold';
+        fbIcon.textContent = '✓';
+        fbTitle.className = 'font-extrabold text-sm sm:text-base text-emerald-300';
+        fbTitle.textContent = `Tepat Sekali! (+${earnedXP} XP${arena.streak >= 2 ? ' • Bonus Streak 🔥' : ''})`;
+      } else {
+        playSound('wrong');
+        arena.streak = 0;
+        if (arena.hearts > 1) arena.hearts--;
+
+        fbBox.className = 'rounded-2xl p-4 sm:p-5 border-2 border-rose-500/50 bg-rose-950/40 transition-all animate-pop';
+        fbIcon.className = 'w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg shrink-0 font-extrabold';
+        fbIcon.textContent = '!';
+        fbTitle.className = 'font-extrabold text-sm sm:text-base text-rose-300';
+        fbTitle.textContent = 'Kurang Tepat! Pelajari Pembahasannya:';
+      }
+
+      fbExp.textContent = q.explanation;
+      document.getElementById('btnNextText').textContent =
+        arena.currentIndex === 9 ? 'Lihat Hasil Zona' : 'Lanjut Soal Berikutnya';
+
+      fbBox.classList.remove('hidden');
+    }
+
+    // Lanjut ke Soal Berikutnya atau Selesaikan Zona
+    function nextQuestion() {
+      playSound('click');
+      const arena = gameState.currentArena;
+      if (arena.currentIndex < 9) {
+        arena.currentIndex++;
+        renderArenaQuestion();
+      } else {
+        finishZoneQuiz();
+      }
+    }
+
+    // Menyelesaikan Kuis Zona & Menyimpan Nilai Terbaik
+    function finishZoneQuiz() {
+      playSound('win');
+      const arena = gameState.currentArena;
+      const finalZoneScore = arena.correctCount * 10; // Skala 0 - 100
+      const bonusZoneXP = arena.correctCount * 15;
+      gameState.totalXP += bonusZoneXP;
+
+      const zRecord = gameState.zones[arena.zoneKey];
+      zRecord.completed = true;
+      if (finalZoneScore >= zRecord.bestScore) {
+        zRecord.bestScore = finalZoneScore;
+        zRecord.lastCorrect = arena.correctCount;
+      }
+
+      const meta = ZONE_META[arena.zoneKey];
+      document.getElementById('zoneResultTitle').textContent = `${meta.shortTitle} Selesai!`;
+      document.getElementById('zoneResultSubtitle').textContent = `Penjelajah: ${gameState.student.name} (${gameState.student.className})`;
+      document.getElementById('zoneResultScore').textContent = finalZoneScore;
+      document.getElementById('zoneResultCorrect').textContent = `${arena.correctCount}/10`;
+      document.getElementById('zoneResultXP').textContent = `+${bonusZoneXP}`;
+
+      if (finalZoneScore >= 80) {
+        document.getElementById('zoneResultEmoji').textContent = '🏆';
+        document.getElementById('zoneResultFeedback').textContent = 'Luar biasa! Penguasaan konsep dasar (LOTS) maupun analisis spasial tingkat tinggi (HOTS) pada materi ini sangat memuaskan.';
+      } else if (finalZoneScore >= 60) {
+        document.getElementById('zoneResultEmoji').textContent = '🎖️';
+        document.getElementById('zoneResultFeedback').textContent = 'Bagus! Kamu berhasil menyelesaikan zona ini. Kamu juga bisa mengulang zona ini kapan saja untuk meraih skor 100 dengan paket soal acak baru.';
+      } else {
+        document.getElementById('zoneResultEmoji').textContent = '🧭';
+        document.getElementById('zoneResultFeedback').textContent = 'Zona telah dituntaskan! Buka "Buku Saku" untuk mempelajari ringkasan materi, lalu coba ulangi zona ini agar nilaimu makin tinggi.';
+      }
+
+      updateWorldMapUI();
+      showScreen('screenZoneResult');
+    }
+
+    function retryCurrentZone() {
+      startZoneQuiz(gameState.currentArena.zoneKey);
+    }
+
+    function returnToWorldMap() {
+      playSound('click');
+      updateWorldMapUI();
+      showScreen('screenWorldMap');
+    }
+
+    function confirmExitArena() {
+      playSound('click');
+      returnToWorldMap();
+    }
+
+    /* =========================================================================
+       6. BUKU SAKU GEOGRAFI (MODAL)
+       ========================================================================= */
+    function openPocketBook() {
+      playSound('click');
+      switchPocketTab('peta');
+      document.getElementById('modalPocketBook').classList.remove('hidden');
+    }
+
+    function closePocketBook() {
+      playSound('click');
+      document.getElementById('modalPocketBook').classList.add('hidden');
+    }
+
+    function switchPocketTab(tabKey) {
+      ['peta', 'inderaja', 'sig'].forEach(k => {
+        const tabBtn = document.getElementById(`tabPocket_${k}`);
+        if (k === tabKey) {
+          tabBtn.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-emerald-500/20 text-emerald-300 border-b-2 border-emerald-400 whitespace-nowrap';
+        } else {
+          tabBtn.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white whitespace-nowrap';
+        }
+      });
+      document.getElementById('pocketBookContent').innerHTML = POCKET_BOOK_DATA[tabKey];
+    }
+
+    /* =========================================================================
+       7. SERTIFIKAT KELULUSAN: TAMPILAN HTML, PRINT PDF & DOWNLOAD PNG CANVAS
+       ========================================================================= */
+    function getFormattedIndonesianDate() {
+      const bulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const now = new Date();
+      return `${now.getDate()} ${bulan[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    function getCertificateSummary() {
+      const sPeta = gameState.zones.peta.bestScore;
+      const sInderaja = gameState.zones.inderaja.bestScore;
+      const sSig = gameState.zones.sig.bestScore;
+      const finalAvg = Math.round((sPeta + sInderaja + sSig) / 3);
+
+      let predicate = 'KOMPETEN (B)';
+      if (finalAvg >= 90) predicate = 'ISTIMEWA / SANGAT KOMPETEN (A+)';
+      else if (finalAvg >= 80) predicate = 'SANGAT KOMPETEN (A)';
+      else if (finalAvg >= 70) predicate = 'KOMPETEN (B)';
+      else predicate = 'CUKUP KOMPETEN (C)';
+
+      const dateStr = getFormattedIndonesianDate();
+      const serial = `GEO-X-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+      return { sPeta, sInderaja, sSig, finalAvg, predicate, dateStr, serial };
+    }
+
+    function openCertificateScreen() {
+      playSound('win');
+      const info = getCertificateSummary();
+
+      document.getElementById('certSerialNumber').textContent = info.serial;
+      document.getElementById('certStudentName').textContent = gameState.student.name;
+      document.getElementById('certStudentClass').textContent = gameState.student.className;
+      document.getElementById('certStudentAbsen').textContent = gameState.student.absen;
+      document.getElementById('certPredicateBadge').textContent = info.predicate;
+
+      document.getElementById('certScorePeta').textContent = info.sPeta;
+      document.getElementById('certScoreInderaja').textContent = info.sInderaja;
+      document.getElementById('certScoreSig').textContent = info.sSig;
+      document.getElementById('certScoreFinal').textContent = info.finalAvg;
+
+      document.getElementById('certTotalXP').textContent = `${gameState.totalXP} XP`;
+      document.getElementById('certDateText').textContent = info.dateStr;
+      document.getElementById('certSignDate').textContent = info.dateStr;
+
+      showScreen('screenCertificate');
+    }
+
+    // Cetak Langsung atau Simpan PDF melalui Browser Print
+    function printCertificatePDF() {
+      playSound('click');
+      window.print();
+    }
+
+    // Unduh Sertifikat Resolusi Tinggi (PNG) Menggunakan HTML5 Canvas
+    function downloadCertificatePNG() {
+      playSound('click');
+      const info = getCertificateSummary();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 1130;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Latar Belakang Kertas Perkamen Elegan
+      const bgGrad = ctx.createLinearGradient(0, 0, 1600, 1130);
+      bgGrad.addColorStop(0, '#fffdf7');
+      bgGrad.addColorStop(0.5, '#f9f1dc');
+      bgGrad.addColorStop(1, '#f4e7c5');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1600, 1130);
+
+      // 2. Bingkai Ganda Emas Klasik
+      ctx.strokeStyle = '#926c15';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(36, 36, 1528, 1058);
+
+      ctx.strokeStyle = '#b48a28';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(54, 54, 1492, 1022);
+
+      // Watermark Bola Dunia di Tengah
+      ctx.save();
+      ctx.strokeStyle = 'rgba(146, 108, 21, 0.08)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(800, 565, 240, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(800, 565, 100, 240, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(560, 565);
+      ctx.lineTo(1040, 565);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Header Instansi Sekolah
+      ctx.fillStyle = '#0b192c';
+      ctx.beginPath();
+      ctx.arc(140, 140, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Kompas sederhana di dalam lingkaran logo
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.moveTo(140, 108);
+      ctx.lineTo(154, 140);
+      ctx.lineTo(140, 172);
+      ctx.lineTo(126, 140);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#92400e';
+      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PEMERINTAH PROVINSI SULAWESI SELATAN • DINAS PENDIDIKAN', 205, 118);
+
+      ctx.fillStyle = '#0b192c';
+      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('SMAN 1 LUWU', 205, 154);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '500 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('GeoQuest Adventure • Evaluasi Interaktif Teknologi Geografi Kelas X', 205, 180);
+
+      // Nomor Sertifikat di Kanan Atas
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`No: ${document.getElementById('certSerialNumber').textContent}`, 1495, 145);
+
+      // Garis Pemisah Header
+      ctx.strokeStyle = 'rgba(146, 108, 21, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(95, 212);
+      ctx.lineTo(1505, 212);
+      ctx.stroke();
+
+      // 4. Judul Sertifikat
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0b192c';
+      ctx.font = 'bold 58px Georgia, serif';
+      ctx.fillText('SERTIFIKAT KELULUSAN', 800, 295);
+
+      ctx.fillStyle = '#92400e';
+      ctx.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('DIBERIKAN DENGAN BANGGA KEPADA:', 800, 342);
+
+      // Nama Siswa
+      ctx.fillStyle = '#064e3b';
+      ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(gameState.student.name, 800, 418);
+
+      // Garis bawah nama
+      const nameWidth = Math.min(900, Math.max(460, ctx.measureText(gameState.student.name).width + 80));
+      ctx.strokeStyle = 'rgba(146, 108, 21, 0.5)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(800 - nameWidth / 2, 434);
+      ctx.lineTo(800 + nameWidth / 2, 434);
+      ctx.stroke();
+
+      // Kelas & Absen
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Kelas: ${gameState.student.className}   |   No. Absen / NIS: ${gameState.student.absen}`, 800, 474);
+
+      // Deskripsi Kelulusan
+      ctx.fillStyle = '#334155';
+      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Telah berhasil menuntaskan seluruh misi petualangan geospasial dan evaluasi berbasis LOTS & HOTS', 800, 524);
+      ctx.fillText('pada Mata Pelajaran Geografi Kelas X materi pokok Teknologi Geografi dengan predikat:', 800, 554);
+
+      // Badge Predikat
+      ctx.fillStyle = '#0b192c';
+      ctx.beginPath();
+      ctx.roundRect(540, 576, 520, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(info.predicate, 800, 607);
+
+      // 5. Kotak Rincian Nilai 3 Materi Pokok + Nilai Akhir
+      const boxes = [
+        { label: 'PEMAHAMAN PETA', val: info.sPeta, x: 250, highlight: false },
+        { label: 'PENGINDERAAN JAUH', val: info.sInderaja, x: 530, highlight: false },
+        { label: 'SISTEM INFO. GEOGRAFIS', val: info.sSig, x: 810, highlight: false },
+        { label: 'NILAI AKHIR RATA-RATA', val: info.finalAvg, x: 1090, highlight: true }
+      ];
+
+      boxes.forEach(b => {
+        ctx.fillStyle = b.highlight ? 'rgba(6, 78, 59, 0.12)' : 'rgba(255, 255, 255, 0.85)';
+        ctx.strokeStyle = b.highlight ? '#047857' : 'rgba(146, 108, 21, 0.45)';
+        ctx.lineWidth = b.highlight ? 3 : 2;
+        ctx.beginPath();
+        ctx.roundRect(b.x, 655, 260, 105, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = b.highlight ? '#064e3b' : '#475569';
+        ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(b.label, b.x + 130, 690);
+
+        ctx.fillStyle = b.highlight ? '#065f46' : '#0b192c';
+        ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(String(b.val), b.x + 130, 738);
+      });
+
+      // 6. Footer & Tanda Tangan Guru Mata Pelajaran
+      ctx.strokeStyle = 'rgba(146, 108, 21, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(95, 805);
+      ctx.lineTo(1505, 805);
+      ctx.stroke();
+
+      // Kiri: Capaian XP & Tanggal
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Capaian Ekspedisi GeoQuest:', 110, 850);
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`• Total Skor Pengalaman: ${gameState.totalXP} XP`, 110, 882);
+      ctx.fillText(`• Tanggal Penyelesaian: ${info.dateStr}`, 110, 912);
+      ctx.fillText('• Status: Lulus 30/30 Misi Geospasial', 110, 942);
+
+      // Kanan: Pengesahan Guru Mata Pelajaran Geografi
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Luwu, ${info.dateStr}`, 1490, 845);
+
+      ctx.fillStyle = '#0b192c';
+      ctx.font = 'bold 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Guru Mata Pelajaran Geografi & Pembuat Game,', 1490, 874);
+
+      // Stempel Digital Verifikasi
+      ctx.fillStyle = 'rgba(6, 95, 70, 0.1)';
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(1170, 892, 320, 38, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#065f46';
+      ctx.font = 'bold 15px Georgia, serif';
+      ctx.fillText('✓ TERVERIFIKASI • SMAN 1 LUWU', 1330, 916);
+
+      // Nama Guru & Sekolah
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0b192c';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Fithrahuddin Yunus Pawi, S.Si', 1490, 972);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('SMAN 1 LUWU', 1490, 1000);
+
+      // Trigger Unduh File PNG
+      const link = document.createElement('a');
+      const safeName = gameState.student.name.replace(/[^a-zA-Z0-9]/g, '_');
+      link.download = `Sertifikat_Geografi_${safeName}_${gameState.student.className}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      showToast('Sertifikat PNG berhasil diunduh ke perangkatmu!', '🎉');
+    }
+  </script>
+</body>
+</html>
